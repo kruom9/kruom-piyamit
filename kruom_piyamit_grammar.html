@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piyamit · 12 Common Mistake Grammar v1 · Articles (ฉบับร่าง)</title>
+<script src="kruom_piyamit_config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1b2a6b; --navy2:#2f3f9e; --purple:#6c4bd8; --yellow:#ffd23f; --orange:#ff8a3d;
+  --green:#22b573; --greenbg:#e5f8ee; --red:#ef4b5f; --redbg:#fdecef;
+  --ink:#1f2340; --muted:#6b7090; --card:#ffffff;
+  --fhead:"Kanit","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;
+  --fbody:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; min-height:100dvh;
+  font-family:var(--fbody); color:var(--ink);
+  background:radial-gradient(circle at 15% 10%,#7a5cff 0,rgba(122,92,255,0) 45%),
+             radial-gradient(circle at 90% 90%,#ff8a3d 0,rgba(255,138,61,0) 40%),
+             linear-gradient(160deg,#1b2a6b 0%,#3a2f8f 55%,#5a3fb0 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:14px 10px 10px;
+}
+/* decorative game tiles in the background */
+.bg-tiles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg-tiles span{position:absolute;font-family:var(--fhead);font-weight:700;color:rgba(255,255,255,.10);user-select:none}
+
+.phone{
+  position:relative; z-index:1;
+  width:100%; max-width:390px; min-height:min(844px, calc(100dvh - 60px));
+  background:linear-gradient(180deg,#f6f4ff 0%,#eef1ff 100%);
+  border-radius:34px; box-shadow:0 18px 50px rgba(0,0,0,.35), inset 0 0 0 6px #fff, inset 0 0 0 8px #d9d6f5;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.screen{display:none;flex-direction:column;flex:1;padding:18px 18px 12px}
+.screen.active{display:flex;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- top bar ---------- */
+.appbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--yellow),var(--orange));
+  display:flex;align-items:center;justify-content:center;font-family:var(--fhead);font-weight:700;font-size:22px;color:#fff;
+  box-shadow:0 4px 0 #d9681f; text-shadow:0 1px 0 rgba(0,0,0,.15); flex:none}
+.apptitle{line-height:1.15}
+.apptitle b{font-family:var(--fhead);font-weight:700;font-size:18px;color:var(--navy);display:block}
+.apptitle small{font-size:12px;color:var(--muted)}
+.ver{margin-left:auto;white-space:nowrap;flex:none;background:var(--navy);color:#fff;border-radius:999px;font-family:var(--fhead);font-size:12px;padding:3px 10px;font-weight:600}
+
+.topicbar{background:#fff;border-radius:18px;padding:10px 12px 11px;box-shadow:0 3px 0 #dcd9f2;margin-bottom:12px}
+.topiclabel{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-family:var(--fhead);font-weight:600;font-size:13.5px;color:var(--navy);margin-bottom:7px}
+.topiclabel .sub{font-family:var(--fbody);font-weight:500;font-size:12px;color:var(--muted)}
+.segments{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.seg{height:10px;border-radius:6px;background:#e3e1f3;overflow:hidden;position:relative}
+.seg.current{background:#fff3bf;box-shadow:0 0 0 2px var(--yellow)}
+.seg i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--orange),#ffb347);border-radius:6px;transition:width .35s ease}
+.seg.done{background:var(--green)}
+
+/* ---------- status row ---------- */
+.status{display:flex;gap:8px;margin-bottom:12px}
+.pill{flex:1;background:#fff;border-radius:14px;padding:7px 10px;text-align:center;box-shadow:0 3px 0 #dcd9f2}
+.pill .k{display:block;font-size:11.5px;color:var(--muted)}
+.pill .v{display:block;font-family:var(--fhead);font-weight:700;font-size:18px;color:var(--navy);line-height:1.2}
+.pill.score .v{color:var(--green)}
+.pill.streak .v{color:var(--orange)}
+
+/* ---------- question ---------- */
+.qcard{background:#fff;border-radius:24px;padding:18px 16px 20px;box-shadow:0 6px 0 #dcd9f2;position:relative;margin-bottom:14px}
+.qtag{display:inline-block;background:linear-gradient(90deg,var(--purple),#8a6cf0);color:#fff;border-radius:999px;font-family:var(--fhead);font-weight:600;font-size:12.5px;padding:3px 12px;margin-bottom:10px}
+.qtext{font-size:21px;line-height:1.55;font-weight:600;color:var(--ink)}
+.blank{display:inline-block;min-width:64px;padding:0 10px;margin:0 2px;border-bottom:3px dashed var(--orange);background:#fff6d6;border-radius:8px 8px 0 0;text-align:center;color:#b8741a;font-weight:700;transition:all .25s}
+.blank.filled{border-bottom-style:solid;animation:pop .35s ease}
+.blank.ok{background:var(--greenbg);color:#148a53;border-color:var(--green)}
+.blank.bad{background:var(--redbg);color:var(--red);border-color:var(--red)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(84px,1fr);gap:12px;margin-bottom:12px;flex:1 1 auto;max-height:300px}
+.choice{
+  position:relative;border:0;cursor:pointer;font-family:var(--fhead);font-weight:700;font-size:24px;color:var(--navy);
+  background:#fff;border-radius:20px;padding:16px 8px 18px;min-height:78px;
+  box-shadow:0 6px 0 #c9c5ee;transition:transform .08s, box-shadow .08s, background .2s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.choice:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #c9c5ee}
+.choice .idx{position:absolute;top:7px;left:10px;font-family:var(--fbody);font-size:11px;font-weight:700;color:#a5a1cc}
+.choice small{font-family:var(--fbody);font-weight:500;font-size:12.5px;color:var(--muted)}
+.choice:disabled{cursor:default}
+.choice.correct{background:var(--greenbg);color:#127a49;box-shadow:0 6px 0 #8fdcb6;animation:pulse .5s ease}
+.choice.correct small{color:#127a49}
+.choice.wrong{background:var(--redbg);color:var(--red);box-shadow:0 6px 0 #f5a9b4;animation:shake .45s ease}
+.choice.dim{opacity:.55}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.choice .mark{position:absolute;top:6px;right:10px;font-size:16px}
+
+.feedback{border-radius:18px;padding:12px 14px;margin-bottom:12px;display:none;animation:fadeUp .3s ease both}
+.feedback.show{display:block}
+.feedback.ok{background:var(--greenbg);border:2px solid #a8e6c6}
+.feedback.bad{background:var(--redbg);border:2px solid #f7bcc4}
+.feedback .h{font-family:var(--fhead);font-weight:700;font-size:18px;margin-bottom:3px}
+.feedback.ok .h{color:#127a49}
+.feedback.bad .h{color:#c9303f}
+.feedback .e{font-size:15px;line-height:1.5;color:var(--ink)}
+
+.btn{border:0;cursor:pointer;width:100%;border-radius:18px;padding:14px 16px;font-family:var(--fhead);font-weight:700;font-size:19px;color:#fff;
+  background:linear-gradient(180deg,#ff9f52,var(--orange));box-shadow:0 6px 0 #c85f1c;transition:transform .08s, box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c85f1c}
+.btn.navy{background:linear-gradient(180deg,#3b4fc4,var(--navy2));box-shadow:0 6px 0 #18235c}
+.btn.navy:active{box-shadow:0 2px 0 #18235c}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 6px 0 #d3cff0}
+.btn.ghost:active{box-shadow:0 2px 0 #d3cff0}
+.nextwrap{margin-top:auto}
+.nextwrap .btn{display:none}
+.nextwrap .btn.show{display:block;animation:fadeUp .3s ease both}
+
+/* ---------- start ---------- */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.hero .big{width:110px;height:110px;border-radius:32px;background:linear-gradient(145deg,var(--yellow),var(--orange));
+  display:flex;align-items:center;justify-content:center;font-family:var(--fhead);font-weight:700;font-size:52px;color:#fff;
+  box-shadow:0 10px 0 #d9681f;transform:rotate(-6deg);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-8px)}}
+.hero h1{font-family:var(--fhead);font-weight:700;font-size:30px;line-height:1.15;color:var(--navy);margin:14px 0 0}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 4px}
+.hero .tagline{font-size:15px;color:var(--muted);margin:0}
+.topicchip{background:#fff;border-radius:999px;padding:6px 16px;font-family:var(--fhead);font-weight:600;color:var(--navy);box-shadow:0 3px 0 #dcd9f2}
+.rules{background:#fff;border-radius:18px;padding:12px 14px;text-align:left;width:100%;box-shadow:0 3px 0 #dcd9f2;font-size:14.5px;line-height:1.6}
+.rules b{font-family:var(--fhead);color:var(--navy)}
+.hero .btn{margin-top:6px}
+
+/* ---------- result ---------- */
+.result{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.trophy{font-size:64px;line-height:1;animation:pop .6s ease}
+.stars{font-size:40px;letter-spacing:6px;line-height:1}
+.stars .off{filter:grayscale(1);opacity:.3}
+.result h2{font-family:var(--fhead);font-size:26px;margin:4px 0 0;color:var(--navy)}
+.scorebig{font-family:var(--fhead);font-weight:700;font-size:54px;color:var(--orange);line-height:1}
+.scorebig small{font-size:26px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.stat{background:#fff;border-radius:16px;padding:8px 4px;box-shadow:0 3px 0 #dcd9f2}
+.stat .v{font-family:var(--fhead);font-weight:700;font-size:20px;color:var(--navy)}
+.stat.g .v{color:var(--green)} .stat.r .v{color:var(--red)}
+.stat .k{font-size:12px;color:var(--muted)}
+.review{width:100%;text-align:left;background:#fff;border-radius:18px;box-shadow:0 3px 0 #dcd9f2;overflow:hidden}
+.review summary{cursor:pointer;padding:10px 14px;font-family:var(--fhead);font-weight:600;color:var(--navy)}
+.review ul{list-style:none;margin:0;padding:0 14px 10px;max-height:220px;overflow:auto}
+.review li{font-size:14px;line-height:1.45;padding:7px 0;border-top:1px dashed #e3e1f3}
+.review li .n{font-weight:700;color:var(--muted);margin-right:4px}
+.review li .ans{display:inline-block;background:var(--greenbg);color:#127a49;border-radius:8px;padding:0 7px;font-weight:700}
+.review li .mine{display:inline-block;background:var(--redbg);color:var(--red);border-radius:8px;padding:0 7px;font-weight:700;text-decoration:line-through}
+.review .empty{color:var(--green);font-size:14px;padding:0 14px 12px}
+.result .btns{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:auto}
+
+footer.draft{position:relative;z-index:1;margin-top:10px;color:rgba(255,255,255,.85);font-size:12px;text-align:center;line-height:1.4;max-width:390px}
+.draft-in{font-size:11px;color:#9a9fbd;text-align:center;margin-top:10px}
+
+@media (max-width:420px){
+  body{padding:0;justify-content:flex-start}
+  .phone{max-width:none;border-radius:0;min-height:100dvh;box-shadow:none}
+  footer.draft{display:none}
+  .draft-in{display:block}
+}
+@media (min-width:421px){ .draft-in{display:none} }
+@media (max-height:760px){
+  .screen{padding:12px 14px 8px}
+  .appbar{margin-bottom:8px}
+  .logo{width:38px;height:38px;font-size:19px}
+  .topicbar{margin-bottom:8px;padding:8px 10px}
+  .status{margin-bottom:8px}
+  .qcard{padding:12px 14px 14px;margin-bottom:10px}
+  .qtext{font-size:18px}
+  .choices{gap:10px;margin-bottom:10px;max-height:190px;flex:0 1 auto}
+  .choice{min-height:56px;padding:8px 8px 10px;font-size:22px}
+  .feedback{padding:9px 12px;margin-bottom:8px}
+  .feedback .e{font-size:14px}
+  .btn{padding:11px 14px;font-size:18px}
+  .hero .big{width:84px;height:84px;font-size:40px}
+  .nextwrap{margin-top:auto}
+  .choices{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(64px,auto);gap:8px}
+  .choice{font-size:21px;border-radius:16px}
+  .qcard{padding:10px 12px 12px}
+  .qtag{margin-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Piyamit: login / user chip / save box ---------- */
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.login .card{background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 8px 24px rgba(27,42,107,.12)}
+.login h2{font-family:var(--fhead);color:var(--navy);margin:0 0 4px;font-size:22px}
+.login label{display:block;font-weight:600;color:var(--ink);margin:12px 0 4px;font-size:15px}
+.login input{width:100%;box-sizing:border-box;border:2px solid #d3cff0;border-radius:14px;padding:12px;font-size:17px;font-family:inherit}
+.login input:focus{outline:none;border-color:var(--purple)}
+.login .err{color:var(--red);font-weight:600;min-height:22px;margin-top:8px;font-size:15px}
+.login .hint{color:var(--muted);font-size:13.5px;line-height:1.5}
+.who{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 12px;margin:0 0 8px;font-size:14px;color:var(--ink);box-shadow:0 3px 10px rgba(27,42,107,.08)}
+.who b{font-family:var(--fhead);color:var(--navy)}
+.who .sp{flex:1}
+.who button{border:0;background:#eef0fb;color:var(--navy);border-radius:10px;padding:6px 10px;font-family:inherit;font-size:13px;cursor:pointer}
+.who .test{background:var(--yellow);color:#3a2d00;border-radius:8px;padding:1px 6px;font-size:12px;font-weight:700}
+.savebox{border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:600;font-size:15.5px;line-height:1.5;text-align:left}
+.savebox.wait{background:#eef0fb;color:var(--navy)}
+.savebox.ok{background:var(--greenbg);color:#11734a;border:2px solid var(--green)}
+.savebox.bad{background:var(--redbg);color:#a3192c;border:2px solid var(--red)}
+.savebox button{margin-top:8px;border:0;background:var(--red);color:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;cursor:pointer}
+.savebox small{display:block;font-weight:500;opacity:.85}
+</style>
+</head>
+<body>
+<div class="bg-tiles" aria-hidden="true">
+  <span style="left:4%;top:8%;font-size:70px">a</span>
+  <span style="left:86%;top:14%;font-size:80px">an</span>
+  <span style="left:6%;top:78%;font-size:90px">the</span>
+  <span style="left:84%;top:70%;font-size:70px">–</span>
+</div>
+
+<main class="phone" id="app">
+  <!-- ============ LOGIN (Piyamit) ============ -->
+  <section class="screen active" id="loginScreen">
+    <div class="appbar">
+      <div class="logo">12</div>
+      <div class="apptitle"><b>12 Common Mistake<br>Grammar</b><small>Piyamit · โรงเรียนปิยมิตรวิทยา</small></div>
+      <div class="ver">v1</div>
+    </div>
+    <div class="topicbar">
+      <div class="topiclabel"><span>หัวข้อ 1 จาก 12</span><span class="sub">Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="segments" id="segLogin"></div>
+    </div>
+    <div class="login" id="loginBox">
+      <div class="card" id="loginCard">
+        <h2>เข้าสู่ระบบ Piyamit</h2>
+        <div class="hint">ใช้บัญชีเดียวกับหน้านักเรียน Piyamit · คะแนนจะถูกบันทึกเข้าระบบเมื่อเล่นจบ</div>
+        <label for="u">ชื่อผู้ใช้ = เลขประจำตัวนักเรียน</label><input id="u" autocomplete="username">
+        <label for="p">รหัสผ่าน</label><input id="p" type="password" autocomplete="current-password">
+        <div class="err" id="loginErr"></div>
+        <button class="btn" id="loginBtn" type="button">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+  </section>
+
+  <!-- ============ START ============ -->
+  <section class="screen" id="startScreen">
+    <div class="appbar">
+      <div class="logo">12</div>
+      <div class="apptitle"><b>12 Common Mistake<br>Grammar</b><small>สไตล์ Word Quest · โรงเรียนปิยมิตรวิทยา</small></div>
+      <div class="ver">v1</div>
+    </div>
+    <div class="topicbar">
+      <div class="topiclabel"><span>หัวข้อ 1 จาก 12</span><span class="sub">Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="segments" id="segStart"></div>
+    </div>
+    <div class="who" id="whoBox"></div>
+    <div class="hero">
+      <div class="big">a/an</div>
+      <h1><span>Articles</span><br>a / an / the / ไม่ใส่</h1>
+      <p class="tagline">ฝึกเลือกคำนำหน้านามให้ถูก · 50 ข้อ</p>
+      <div class="rules">
+        <b>วิธีเล่น</b><br>
+        • อ่านประโยค แล้วแตะคำที่ถูกต้องในช่องว่าง<br>
+        • รู้ผลถูก/ผิดทันที พร้อมคำอธิบายสั้น ๆ<br>
+        • ตำแหน่งตัวเลือกจะสลับใหม่ทุกครั้งที่แสดงข้อ
+      </div>
+      <button class="btn" id="startBtn">เริ่มเล่น ▶</button>
+    </div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="quizScreen">
+    <div class="appbar">
+      <div class="logo">12</div>
+      <div class="apptitle"><b>12 Common Mistake Grammar</b><small>สไตล์ Word Quest · v1</small></div>
+      <div class="ver">หัวข้อ 1</div>
+    </div>
+    <div class="topicbar">
+      <div class="topiclabel"><span>หัวข้อ 1 จาก 12 · Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="segments" id="segQuiz"></div>
+    </div>
+    <div class="status">
+      <div class="pill"><span class="k">ข้อ</span><span class="v" id="qCount">1/50</span></div>
+      <div class="pill score"><span class="k">คะแนน</span><span class="v" id="scoreVal">0</span></div>
+      <div class="pill streak"><span class="k">ถูกติดกัน 🔥</span><span class="v" id="streakVal">0</span></div>
+    </div>
+    <div class="qcard">
+      <span class="qtag" id="qTag">โจทย์ข้อที่ 1</span>
+      <div class="qtext" id="qText"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"><div class="h" id="fbHead"></div><div class="e" id="fbExpl"></div></div>
+    <div class="nextwrap"><button class="btn navy" id="nextBtn">ข้อถัดไป →</button></div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="resultScreen">
+    <div class="appbar">
+      <div class="logo">12</div>
+      <div class="apptitle"><b>12 Common Mistake Grammar</b><small>สไตล์ Word Quest · v1</small></div>
+      <div class="ver">จบหัวข้อ</div>
+    </div>
+    <div class="topicbar">
+      <div class="topiclabel"><span>หัวข้อ 1 จาก 12 · Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="segments" id="segResult"></div>
+    </div>
+    <div class="result">
+      <div class="trophy" id="trophy">🏆</div>
+      <div class="stars" id="stars"></div>
+      <h2 id="resultTitle">จบหัวข้อ 1 แล้ว!</h2>
+      <div class="scorebig"><span id="finalScore">0</span><small>/50</small></div>
+      <div class="stats">
+        <div class="stat g"><div class="v" id="statOk">0</div><div class="k">ตอบถูก</div></div>
+        <div class="stat r"><div class="v" id="statBad">0</div><div class="k">ตอบผิด</div></div>
+        <div class="stat"><div class="v" id="statPct">0%</div><div class="k">คิดเป็น</div></div>
+      </div>
+      <div class="savebox wait" id="saveBox" role="status" aria-live="polite">กำลังบันทึกคะแนนลงระบบ Piyamit…</div>
+      <details class="review" id="reviewBox">
+        <summary id="reviewSummary">ทบทวนข้อที่ตอบผิด</summary>
+        <ul id="reviewList"></ul>
+        <div class="empty" id="reviewEmpty" hidden>ไม่มีข้อผิดเลย เก่งมาก! 🎉</div>
+      </details>
+      <div class="btns">
+        <button class="btn" id="replayBtn">เล่นอีกครั้ง ↻</button>
+        <button class="btn ghost" id="homeBtn">กลับหน้าแรก</button>
+      </div>
+    </div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+  </section>
+</main>
+
+<footer class="draft">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</footer>
+
+<script>
+"use strict";
+/* Question data: n = original number, s = sentence with ___, a = answer key,
+   c = choices (capitalised when the blank starts the sentence), e = Thai explanation.
+   key "none" = ไม่ใส่คำนำหน้านาม, "many" = Many (ข้อ 4 ตามตัวเลือกในหนังสือ) */
+const QUESTIONS = [{"n": 1, "s": "I bought ___ umbrella because it was raining.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"umbrella\" ขึ้นต้นด้วยเสียงสระ /ʌ/ จึงใช้ an"}, {"n": 2, "s": "Look at ___ stars! They're so bright tonight.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดชี้ไปที่ดาวที่มองเห็นอยู่ตอนนั้น เป็นดาวที่เจาะจง จึงใช้ the"}, {"n": 3, "s": "She wants to be ___ astronaut when she grows up.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพของคนคนหนึ่ง (คำนามนับได้เอกพจน์) และ \"astronaut\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 4, "s": "___ coffee in this café smells amazing.", "a": "The", "c": ["A", "An", "The", "many"], "e": "\"in this café\" บอกว่าเป็นกาแฟของร้านนี้โดยเฉพาะ จึงใช้ The"}, {"n": 5, "s": "I don't usually eat ___ breakfast on weekends.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อมื้ออาหาร (breakfast, lunch, dinner) ที่พูดโดยทั่วไป ไม่ต้องใส่คำนำหน้านาม"}, {"n": 6, "s": "Olivia adopted ___ cat that only eats salmon.", "a": "a", "c": ["a", "an", "the", "none"], "e": "กล่าวถึงแมวตัวนี้เป็นครั้งแรก และยังไม่เจาะจงว่าตัวไหน จึงใช้ a"}, {"n": 7, "s": "Can you pass me ___ salt, please?", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดและผู้ฟังรู้ตรงกันว่าหมายถึงเกลือบนโต๊ะ จึงใช้ the"}, {"n": 8, "s": "He dreams of becoming ___ architect and designing eco-friendly houses.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"architect\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 9, "s": "We stayed at ___ beautiful hotel overlooking the sea.", "a": "a", "c": ["a", "an", "the", "none"], "e": "ให้ดูเสียงของคำที่ตามมาติด ๆ คือ \"beautiful\" ซึ่งขึ้นต้นด้วยเสียงพยัญชนะ /b/ จึงใช้ a"}, {"n": 10, "s": "___ technology is changing faster than ever.", "a": "none", "c": ["A", "An", "The", "none"], "e": "technology เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 11, "s": "My sister plays ___ piano really well.", "a": "the", "c": ["a", "an", "the", "none"], "e": "หน้าชื่อเครื่องดนตรี (play the piano / the guitar) ใช้ the"}, {"n": 12, "s": "___ honesty is one of the most important qualities in a leader.", "a": "none", "c": ["A", "An", "The", "none"], "e": "honesty เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 13, "s": "She studied at ___ University of Oxford.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อมหาวิทยาลัยที่อยู่ในรูป \"the University of ...\" ต้องมี the"}, {"n": 14, "s": "This is ___ orange.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"orange\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 15, "s": "This is ___ book I told you about yesterday.", "a": "the", "c": ["a", "an", "the", "none"], "e": "วลี \"I told you about yesterday\" ทำให้รู้ว่าเป็นหนังสือเล่มไหน จึงใช้ the"}, {"n": 16, "s": "I am ___ engineer.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"engineer\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 17, "s": "Can I borrow ___ pen?", "a": "a", "c": ["a", "an", "the", "none"], "e": "ปากกาด้ามไหนก็ได้ ยังไม่เจาะจง จึงใช้ a"}, {"n": 18, "s": "Can I borrow ___ pen on your desk?", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"on your desk\" ทำให้รู้ว่าเป็นปากกาด้ามไหน จึงใช้ the"}, {"n": 19, "s": "Give me ___ apple on the table, please.", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"on the table\" ทำให้รู้ว่าเป็นแอปเปิลลูกไหน จึงใช้ the"}, {"n": 20, "s": "___ dogs are friendly animals.", "a": "none", "c": ["A", "An", "The", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป (สุนัขโดยทั่วไป) ไม่ใส่คำนำหน้านาม"}, {"n": 21, "s": "I like ___ dogs.", "a": "none", "c": ["a", "an", "the", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 22, "s": "___ cars are expensive these days.", "a": "none", "c": ["A", "An", "The", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 23, "s": "___ flowers in that vase look beautiful.", "a": "The", "c": ["A", "An", "The", "none"], "e": "\"in that vase\" ทำให้รู้ว่าเป็นดอกไม้ชุดไหน จึงใช้ The"}, {"n": 24, "s": "___ water in this bottle tastes strange.", "a": "The", "c": ["A", "An", "The", "none"], "e": "\"in this bottle\" ทำให้รู้ว่าเป็นน้ำขวดไหน จึงใช้ The"}, {"n": 25, "s": "She drinks ___ coffee every morning before work.", "a": "none", "c": ["a", "an", "the", "none"], "e": "coffee เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 26, "s": "I live in ___ Thailand.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศทั่วไป เช่น Thailand, Japan ไม่ใส่คำนำหน้านาม"}, {"n": 27, "s": "She lives in ___ United States.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศที่มีคำว่า States (the United States) ต้องมี the"}, {"n": 28, "s": "Buckingham Palace is in ___ London.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อเมือง เช่น London, Bangkok ไม่ใส่คำนำหน้านาม"}, {"n": 29, "s": "___ Philippines is famous for its beautiful beaches.", "a": "The", "c": ["A", "An", "The", "none"], "e": "ชื่อประเทศที่เป็นหมู่เกาะหรือรูปพหูพจน์ (the Philippines) ต้องมี The"}, {"n": 30, "s": "I can't start my day without ___ cup of coffee.", "a": "a", "c": ["a", "an", "the", "none"], "e": "หมายถึงกาแฟหนึ่งถ้วย (a cup of coffee) ยังไม่เจาะจง จึงใช้ a"}, {"n": 31, "s": "I've always wanted to visit ___ Thailand because of its street food.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 32, "s": "She moved to ___ United Kingdom to study design.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศที่มีคำว่า Kingdom (the United Kingdom) ต้องมี the"}, {"n": 33, "s": "Let's have ___ lunch at that new Japanese place near the station.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อมื้ออาหารที่พูดโดยทั่วไป ไม่ต้องใส่คำนำหน้านาม"}, {"n": 34, "s": "My mum is learning ___ Korean because she's obsessed with K-dramas.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อภาษา เช่น Korean, English ไม่ใส่คำนำหน้านาม"}, {"n": 35, "s": "___ English language has so many confusing words.", "a": "The", "c": ["A", "An", "The", "none"], "e": "เมื่อมีคำว่า language ตามหลังชื่อภาษา (the English language) ต้องมี The"}, {"n": 36, "s": "___ patience is a skill most people forget to practise.", "a": "none", "c": ["A", "An", "The", "none"], "e": "patience เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 37, "s": "He plays ___ badminton every Sunday to unwind after a hectic week.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อกีฬา เช่น badminton, football ไม่ใส่คำนำหน้านาม"}, {"n": 38, "s": "They say ___ honesty is the foundation of any strong relationship.", "a": "none", "c": ["a", "an", "the", "none"], "e": "honesty เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 39, "s": "___ curiosity often leads to incredible discoveries.", "a": "none", "c": ["A", "An", "The", "none"], "e": "curiosity เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 40, "s": "My grandpa says ___ time is the most precious gift you can give someone.", "a": "none", "c": ["a", "an", "the", "none"], "e": "time ในความหมายนามธรรม (เวลา) ที่พูดแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 41, "s": "I had ___ weird dream about a talking pineapple last night.", "a": "a", "c": ["a", "an", "the", "none"], "e": "ความฝันครั้งหนึ่งที่ยังไม่เจาะจง จึงใช้ a"}, {"n": 42, "s": "She bought ___ antique mirror from a flea market in Paris.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"antique\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 43, "s": "My friend adopted ___ puppy that thinks it's a cat.", "a": "a", "c": ["a", "an", "the", "none"], "e": "กล่าวถึงลูกสุนัขตัวนี้เป็นครั้งแรก และยังไม่เจาะจง จึงใช้ a"}, {"n": 44, "s": "He wants to be ___ astronaut, but he's terrified of flying.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"astronaut\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 45, "s": "Can you close ___ window? It's freezing in here!", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดและผู้ฟังรู้ตรงกันว่าหมายถึงหน้าต่างบานไหน จึงใช้ the"}, {"n": 46, "s": "I finally watched ___ movie you recommended. It was amazing!", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"you recommended\" ทำให้รู้ว่าเป็นหนังเรื่องไหน จึงใช้ the"}, {"n": 47, "s": "She gave me ___ honest answer when I asked what she really thought of my cooking.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"honest\" ตัว h ไม่ออกเสียง คำนี้จึงขึ้นต้นด้วยเสียงสระ ใช้ an"}, {"n": 48, "s": "The president made ___ unexpected announcement this morning.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"unexpected\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 49, "s": "She usually listens to ___ music while she's cooking.", "a": "none", "c": ["a", "an", "the", "none"], "e": "music เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 50, "s": "Can money really buy ___ happiness?", "a": "none", "c": ["a", "an", "the", "none"], "e": "happiness เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}];
+const TOTAL_TOPICS = 12;
+const CURRENT_TOPIC = 1;
+
+const LABELS = { none: { main: "–", sub: "(ไม่ใส่)" }, many: { main: "Many", sub: "" } };
+const ANSWER_TEXT = k => k === "none" ? "– (ไม่ใส่)" : k;
+
+const $ = id => document.getElementById(id);
+const state = { order: [], idx: 0, score: 0, streak: 0, bestStreak: 0, log: [], lastChoiceOrder: {}, play: 0 };
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+/* shuffle choices; guarantee a different order from the previous display of the same question */
+function shuffleChoices(q){
+  const base = q.c.join("|");
+  let out = shuffle(q.c), guard = 0;
+  const prev = state.lastChoiceOrder[q.n];
+  while (guard++ < 50 && out.join("|") === (prev || "__none__")) out = shuffle(q.c);
+  state.lastChoiceOrder[q.n] = out.join("|");
+  return out;
+}
+
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo(0, 0);
+}
+
+function buildSegments(){
+  ["segLogin","segStart","segQuiz","segResult"].forEach(id => {
+    const el = $(id); el.innerHTML = "";
+    for (let i = 1; i <= TOTAL_TOPICS; i++){
+      const s = document.createElement("div");
+      s.className = "seg" + (i === CURRENT_TOPIC ? " current" : "") + (i < CURRENT_TOPIC ? " done" : "");
+      s.title = "หัวข้อ " + i;
+      const fill = document.createElement("i");
+      s.appendChild(fill);
+      el.appendChild(s);
+    }
+  });
+}
+function updateTopicProgress(done, finished){
+  const pct = Math.round(done / QUESTIONS.length * 100);
+  document.querySelectorAll(".seg.current").forEach(s => {
+    if (finished){ s.classList.remove("current"); s.classList.add("done"); }
+    else s.querySelector("i").style.width = pct + "%";
+  });
+}
+function resetSegments(){
+  document.querySelectorAll(".seg").forEach((s, i) => {
+    const topic = (i % TOTAL_TOPICS) + 1;
+    s.classList.toggle("current", topic === CURRENT_TOPIC);
+    s.classList.toggle("done", topic < CURRENT_TOPIC);
+    s.querySelector("i").style.width = "0%";
+  });
+}
+
+function renderSentence(q, filledKey, ok){
+  const parts = q.s.split("___");
+  const el = $("qText"); el.innerHTML = "";
+  el.appendChild(document.createTextNode(parts[0]));
+  const b = document.createElement("span");
+  b.className = "blank"; b.id = "blank";
+  if (filledKey !== undefined){
+    b.textContent = filledKey === "none" ? "–" : filledKey;
+    b.classList.add("filled", ok ? "ok" : "bad");
+  } else {
+    b.textContent = "\u00a0?\u00a0";
+  }
+  el.appendChild(b);
+  el.appendChild(document.createTextNode(parts[1]));
+}
+
+function renderQuestion(){
+  const q = state.order[state.idx];
+  state.qShownAt = Date.now();
+  $("qCount").textContent = (state.idx + 1) + "/" + QUESTIONS.length;
+  $("scoreVal").textContent = state.score;
+  $("streakVal").textContent = state.streak;
+  $("qTag").textContent = "โจทย์ข้อที่ " + q.n;
+  renderSentence(q);
+  updateTopicProgress(state.idx, false);
+
+  const box = $("choices"); box.innerHTML = "";
+  const order = shuffleChoices(q);
+  box.dataset.order = order.join(",");
+  box.dataset.qn = q.n;
+  order.forEach((key, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "choice"; btn.dataset.key = key;
+    const lab = LABELS[key];
+    const main = document.createElement("span"); main.textContent = lab ? lab.main : key;
+    btn.appendChild(main);
+    if (lab && lab.sub){ const sm = document.createElement("small"); sm.textContent = lab.sub; btn.appendChild(sm); }
+    btn.setAttribute("aria-label", lab ? ANSWER_TEXT(key) : key);
+    btn.addEventListener("click", () => answer(key, btn));
+    box.appendChild(btn);
+  });
+  $("feedback").className = "feedback";
+  $("nextBtn").classList.remove("show");
+}
+
+function answer(key, btn){
+  const q = state.order[state.idx];
+  if (btn.disabled) return;
+  const ok = key === q.a;
+  document.querySelectorAll(".choice").forEach(c => {
+    c.disabled = true;
+    if (c.dataset.key === q.a){
+      c.classList.add("correct");
+      const m = document.createElement("span"); m.className = "mark"; m.textContent = "✓"; c.appendChild(m);
+    } else if (c === btn){
+      c.classList.add("wrong");
+      const m = document.createElement("span"); m.className = "mark"; m.textContent = "✗"; c.appendChild(m);
+    } else c.classList.add("dim");
+  });
+  renderSentence(q, key, ok);
+  if (ok){ state.score++; state.streak++; state.bestStreak = Math.max(state.bestStreak, state.streak); }
+  else state.streak = 0;
+  state.log.push({ n: q.n, s: q.s, picked: key, answer: q.a, ok: ok, ms: Date.now() - (state.qShownAt || Date.now()) });
+  $("scoreVal").textContent = state.score;
+  $("streakVal").textContent = state.streak;
+
+  const fb = $("feedback");
+  fb.className = "feedback show " + (ok ? "ok" : "bad");
+  $("fbHead").textContent = ok ? (state.streak >= 3 ? "ถูกต้อง! 🔥 ถูกติดกัน " + state.streak + " ข้อ" : "ถูกต้อง! 🎉")
+                               : "ยังไม่ถูก ✗  คำตอบคือ “" + ANSWER_TEXT(q.a) + "”";
+  $("fbExpl").textContent = "💡 " + q.e;
+
+  const nb = $("nextBtn");
+  nb.textContent = (state.idx === QUESTIONS.length - 1) ? "ดูผลคะแนน 🏁" : "ข้อถัดไป →";
+  nb.classList.add("show");
+  updateTopicProgress(state.idx + 1, false);
+}
+
+function next(){
+  if (state.idx < QUESTIONS.length - 1){ state.idx++; renderQuestion(); }
+  else showResult();
+}
+
+function showResult(){
+  const total = QUESTIONS.length, ok = state.score, bad = total - ok, pct = Math.round(ok / total * 100);
+  $("finalScore").textContent = ok;
+  $("statOk").textContent = ok; $("statBad").textContent = bad; $("statPct").textContent = pct + "%";
+  const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  $("stars").innerHTML = [1,2,3].map(i => '<span class="' + (i <= stars ? "" : "off") + '">⭐</span>').join("");
+  $("trophy").textContent = stars === 3 ? "🏆" : stars >= 1 ? "🎯" : "💪";
+  $("resultTitle").textContent = stars === 3 ? "ยอดเยี่ยมมาก! จบหัวข้อ 1" : stars >= 1 ? "ทำได้ดี! จบหัวข้อ 1" : "ลองอีกครั้งนะ! จบหัวข้อ 1";
+  updateTopicProgress(total, true);
+
+  const wrong = state.log.filter(l => !l.ok);
+  const list = $("reviewList"); list.innerHTML = "";
+  $("reviewSummary").textContent = "ทบทวนข้อที่ตอบผิด (" + wrong.length + " ข้อ)";
+  $("reviewEmpty").hidden = wrong.length !== 0;
+  wrong.sort((a,b) => a.n - b.n).forEach(l => {
+    const li = document.createElement("li");
+    const n = document.createElement("span"); n.className = "n"; n.textContent = l.n + ".";
+    li.appendChild(n);
+    const fill = ANSWER_TEXT(l.answer);
+    li.appendChild(document.createTextNode(l.s.replace("___", "[" + fill + "]") + "  "));
+    const mine = document.createElement("span"); mine.className = "mine"; mine.textContent = "ตอบ " + ANSWER_TEXT(l.picked);
+    const ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "เฉลย " + fill;
+    li.appendChild(mine); li.appendChild(document.createTextNode(" ")); li.appendChild(ans);
+    list.appendChild(li);
+  });
+  showScreen("resultScreen");
+  saveResult();
+}
+
+function startGame(shuffleQuestions){
+  state.play++;
+  state.order = shuffleQuestions ? shuffle(QUESTIONS) : QUESTIONS.slice();
+  state.idx = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.log = [];
+  state.startedAt = new Date().toISOString(); state.clientId = newClientId(); state.saved = false;
+  resetSegments();
+  renderQuestion();
+  showScreen("quizScreen");
+}
+
+$("startBtn").addEventListener("click", () => startGame(false));
+$("nextBtn").addEventListener("click", next);
+$("replayBtn").addEventListener("click", () => startGame(true));   // สลับลำดับข้อใหม่เมื่อเล่นอีกครั้ง
+$("homeBtn").addEventListener("click", () => { resetSegments(); showScreen("startScreen"); });
+
+
+/* ===================== Piyamit: login + save ===================== */
+const PYS = { tok: sessionStorage.getItem("py_tok"), me: null };
+const LOGIN_ERR = { BAD_LOGIN: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", NO_STUDENT: "ไม่พบเลขประจำตัวนักเรียนนี้", LOCKED: "ลองผิดหลายครั้ง กรุณารอ 10 นาที",
+  NOT_OPEN: "ระบบยังไม่เปิดให้นักเรียนใช้งาน", NID_FORMAT: "รหัสผ่านไม่ถูกรูปแบบ", NO_NID: "บัญชีนี้ยังไม่พร้อมใช้งาน กรุณาติดต่อครู",
+  NOT_AVAILABLE: "แอปนี้ยังไม่เปิดให้นักเรียนใช้งาน (อยู่ระหว่างครูออมตรวจ) · ตอนนี้ใช้ได้เฉพาะบัญชีทดสอบ" };
+function newClientId(){ try { return crypto.randomUUID(); } catch(e){ return "g" + Date.now() + "-" + Math.random().toString(36).slice(2); } }
+function showLogin(msg){
+  sessionStorage.removeItem("py_tok"); PYS.tok = null; PYS.me = null;
+  $("loginErr").textContent = msg || ""; showScreen("loginScreen");
+}
+async function doLogin(){
+  const btn = $("loginBtn"); btn.disabled = true; $("loginErr").textContent = "";
+  try {
+    const r = await rpc("py_login", { p_code: $("u").value, p_password: $("p").value });
+    if (r.error){ $("loginErr").textContent = LOGIN_ERR[r.error] || r.error; return; }
+    PYS.tok = r.token; sessionStorage.setItem("py_tok", r.token); $("p").value = "";
+    await boot();
+  } catch(e){ $("loginErr").textContent = "เชื่อมต่อระบบไม่ได้: " + e.message; }
+  finally { btn.disabled = false; }
+}
+async function boot(){
+  if (!PYS.tok) return showLogin();
+  let me;
+  try { me = await rpc("py_grammar_me", { p_token: PYS.tok }); }
+  catch(e){ return showLogin(/NO_SESSION/.test(e.message) ? "กรุณาเข้าสู่ระบบอีกครั้ง" : "เชื่อมต่อระบบไม่ได้: " + e.message); }
+  if (me.error){ return showLogin(LOGIN_ERR[me.error] || me.error); }
+  PYS.me = me;
+  const last = (me.history || [])[0];
+  $("whoBox").innerHTML = `<span>👤 <b>${esc(me.name)}</b> ม.${esc(me.grade)}/${esc(me.room)}</span>${me.is_test ? ' <span class="test">TEST</span>' : ""}<span class="sp"></span>`
+    + (last ? `<span>ล่าสุด ${esc(last.score)}/${esc(last.total)}</span>` : "") + `<button type="button" id="logoutBtn">ออก</button>`;
+  $("logoutBtn").addEventListener("click", logout);
+  showScreen("startScreen");
+}
+async function logout(){
+  const t = PYS.tok; if (t) { try { await rpc("py_logout", { p_token: t }); } catch(e){} }
+  showLogin("ออกจากระบบแล้ว");
+}
+async function saveResult(){
+  const box = $("saveBox");
+  if (state.saved) return;
+  box.className = "savebox wait"; box.textContent = "กำลังบันทึกคะแนนลงระบบ Piyamit…";
+  const answers = state.log.map(l => ({ n: l.n, picked: l.picked, ms: l.ms }));
+  try {
+    if (!PYS.tok) throw new Error("NO_SESSION");
+    const r = await rpc("py_grammar_save", { p_token: PYS.tok, p_topic_no: CURRENT_TOPIC, p_answers: answers, p_started_at: state.startedAt, p_client_id: state.clientId });
+    if (r.error) throw new Error(r.error);
+    state.saved = true;
+    const when = new Date().toLocaleString("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    box.className = "savebox ok";
+    box.innerHTML = `✅ บันทึกคะแนนลงระบบ Piyamit แล้ว · ${esc(r.score)}/${esc(r.total)} คะแนน<small>เลขที่บันทึก #${esc(r.attempt_id)} · ${esc(when)} น. (เวลาไทย)${PYS.me && PYS.me.is_test ? " · บัญชีทดสอบ" : ""}</small>`;
+  } catch(e){
+    const m = String(e.message || e);
+    box.className = "savebox bad";
+    box.innerHTML = (/NO_SESSION/.test(m) ? "❌ ยังไม่ได้บันทึกคะแนน: หมดเวลาเข้าสู่ระบบ" : "❌ ยังไม่ได้บันทึกคะแนน: " + esc(LOGIN_ERR[m] || m))
+      + `<br><button type="button" id="retrySave">ลองบันทึกอีกครั้ง</button>`;
+    $("retrySave").addEventListener("click", saveResult);
+  }
+}
+$("loginBtn").addEventListener("click", doLogin);
+$("p").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+
+buildSegments();
+boot();
+</script>
+</body>
+</html>

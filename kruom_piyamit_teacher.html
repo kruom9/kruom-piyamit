@@ -34,12 +34,26 @@ function previewCard() {
    <div class="muted" style="margin:6px 0 10px">ใช้บัญชีนักเรียนทดสอบ TEST-KRUOM-M1…M6 (ห้อง 99) · ผลการทำแยกจากนักเรียนจริง ไม่นับในรายงานห้องจริง · ข้อที่ยังไม่อนุมัติจะมีป้าย "draft รอครูตรวจ"</div>
    <div class="row"><div style="min-width:160px"><label style="margin-top:0">ชั้น</label><select id="pvg">${[1,2,3,4,5,6].map(g => `<option value="${g}">ม.${g}</option>`).join("")}</select></div>
    <button class="btn" style="align-self:flex-end" onclick="preview()">เปิดหน้านักเรียน (ทดลอง)</button>
-   <button class="btn ghost" style="align-self:flex-end" onclick="previewReset()">ล้างผลทดลองของชั้นนี้</button><span id="pvmsg" class="muted" style="align-self:flex-end"></span></div></div>`;
+   <button class="btn ghost" style="align-self:flex-end" onclick="previewReset()">ล้างผลทดลองของชั้นนี้</button><span id="pvmsg" class="muted" style="align-self:flex-end"></span></div>
+   <div class="row" style="margin-top:10px;border-top:1px dashed #F2B705;padding-top:10px"><b style="align-self:center">📝 แอป Grammar (ทดสอบ · ยังไม่เปิดให้นักเรียน)</b>
+   <button class="btn" style="align-self:flex-end" onclick="previewGrammar()">เปิดแอป Grammar (ทดสอบ)</button>
+   <button class="btn ghost" style="align-self:flex-end" onclick="grammarReport()">ดูผล Grammar ของห้องที่เลือกด้านบน</button></div><div id="pvgram"></div></div>`;
 }
 async function preview() {
   const r = await rpc("py_teacher_preview", { p_token: S.tok, p_grade: +$("pvg").value });
   if (r.error) { $("pvmsg").textContent = "เปิดไม่ได้: " + r.error; return; }
   sessionStorage.setItem("py_tok", r.token); location.href = "kruom_piyamit_student.html";
+}
+async function previewGrammar() {
+  const r = await rpc("py_teacher_preview", { p_token: S.tok, p_grade: +$("pvg").value });
+  if (r.error) { $("pvmsg").textContent = "เปิดไม่ได้: " + r.error; return; }
+  sessionStorage.setItem("py_tok", r.token); location.href = "kruom_piyamit_grammar.html";
+}
+async function grammarReport() {
+  const [g, rm] = $("room").value.split("|").map(Number);
+  const d = await rpc("py_teacher_grammar_report", { p_token: S.tok, p_grade: g, p_room: rm });
+  if (d.error) { $("pvgram").innerHTML = `<div class="muted">ดูไม่ได้: ${esc(d.error)}</div>`; return; }
+  $("pvgram").innerHTML = `<h4 style="margin:12px 0 6px">ผลแอป Grammar · ม.${g}/${rm} · ${d.attempts.length} ครั้ง</h4>` + (d.attempts.length ? `<div style="overflow:auto"><table><tr><th>#</th><th>นักเรียน</th><th>หัวข้อ</th><th>คะแนน</th><th>ข้อที่ผิด</th><th>เล่นจบเมื่อ</th></tr>${d.attempts.map(a => `<tr><td>${a.id}</td><td><b>${esc(a.name)}</b><div class="muted">${esc(a.code)}</div></td><td>${a.topic_no}</td><td><b>${a.score}/${a.total}</b></td><td class="muted">${esc((a.wrong_n || []).join(", ") || "—")}</td><td class="muted">${fmt(a.finished_at)}</td></tr>`).join("")}</table></div>` : `<div class="muted">ยังไม่มีผลในห้องนี้</div>`);
 }
 async function previewReset() {
   if (!confirm("ล้างผลทดลองของนักเรียนทดสอบชั้นนี้?")) return;
