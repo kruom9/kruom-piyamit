@@ -604,7 +604,7 @@ function showKey(){
     const li = document.createElement("li"); li.className = q.correct ? "ok" : "bad";
     const shown = q.t === "S" ? q.answer : q.s.replace("___", "[" + q.answer + "]");
     li.appendChild(document.createTextNode(q.i + ". " + shown + "  "));
-    if (!q.correct){ const m = document.createElement("span"); m.className = "m"; m.textContent = q.picked || "ไม่ได้ตอบ"; li.appendChild(m); li.appendChild(document.createTextNode(" ")); }
+    if (!q.correct){ const m = document.createElement("span"); m.className = "m"; m.textContent = q.picked || "ไม่ได้ตอบ"; if (!q.picked) m.style.textDecoration = "none"; li.appendChild(m); li.appendChild(document.createTextNode(" ")); }
     const a = document.createElement("span"); a.className = "a"; a.textContent = "เฉลย " + q.answer; li.appendChild(a);
     const x = document.createElement("span"); x.className = "x"; x.textContent = "💡 " + q.e; li.appendChild(x);
     ul.appendChild(li);
