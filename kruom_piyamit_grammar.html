@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Piyamit · 12 Common Mistake Grammar v1 · Articles (ฉบับร่าง)</title>
+<title>Piyamit · 12 Common Mistake Grammar (ฉบับร่าง)</title>
 <script src="kruom_piyamit_config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
 :root{
   --navy:#1b2a6b; --navy2:#2f3f9e; --purple:#6c4bd8; --yellow:#ffd23f; --orange:#ff8a3d;
   --green:#22b573; --greenbg:#e5f8ee; --red:#ef4b5f; --redbg:#fdecef;
@@ -188,6 +189,54 @@ footer.draft{position:relative;z-index:1;margin-top:10px;color:rgba(255,255,255,
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* ---------- v2 additions ---------- */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tcard{border:0;cursor:pointer;text-align:left;background:#fff;border-radius:18px;padding:10px 10px 11px;box-shadow:0 4px 0 #dcd9f2;font-family:var(--fbody);color:var(--ink);position:relative;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tcard:active{transform:translateY(3px);box-shadow:0 1px 0 #dcd9f2}
+.tcard .no{font-family:var(--fhead);font-weight:700;font-size:12px;color:#fff;background:var(--purple);border-radius:999px;padding:1px 9px;align-self:flex-start}
+.tcard .en{font-family:var(--fhead);font-weight:700;font-size:14.5px;color:var(--navy);line-height:1.2}
+.tcard .th{font-size:11.5px;color:var(--muted);line-height:1.3}
+.tcard .meta{margin-top:auto;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tcard.done .no{background:var(--green)}
+.tcard.done .meta{color:#127a49}
+.tcard .lock{position:absolute;top:8px;right:10px;font-size:14px}
+.menu-note{font-size:12.5px;color:var(--muted);text-align:center;margin:2px 0 6px}
+.back{border:0;background:none;cursor:pointer;font-family:var(--fhead);font-weight:600;color:var(--navy2);font-size:14px;padding:0;margin-bottom:8px;align-self:flex-start}
+.plan{background:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 3px 0 #dcd9f2;margin-bottom:10px;font-size:13.5px;line-height:1.55}
+.plan b{font-family:var(--fhead);color:var(--navy)}
+.plan table{width:100%;border-collapse:collapse;margin-top:4px}
+.plan td{padding:2px 0;vertical-align:top}
+.plan td:last-child{text-align:right;font-weight:700;color:var(--navy)}
+.points{background:#fff;border-radius:18px;padding:10px 12px 8px;box-shadow:0 3px 0 #dcd9f2;margin-bottom:10px;font-size:13.5px;line-height:1.5}
+.points summary{cursor:pointer;font-family:var(--fhead);font-weight:600;color:var(--navy)}
+.points ul{margin:6px 0 2px;padding-left:18px}
+.videobox{background:#12163a;border-radius:18px;overflow:hidden;margin-bottom:8px;position:relative;box-shadow:0 4px 0 #0a0d27}
+.videobox video{display:block;width:100%;max-height:210px;background:#000}
+.vph{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:14px;color:#dfe2ff;border:3px dashed #ffd23f;border-radius:18px;background:repeating-linear-gradient(45deg,#1b2050,#1b2050 14px,#20265e 14px,#20265e 28px)}
+.vph b{font-family:var(--fhead);color:var(--yellow);font-size:15px}
+.vph small{font-size:12px;color:#c4c8f0}
+.lockbar{border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.lockbar.locked{background:#fff3cd;color:#8a5a00;border:2px solid #ffe08a}
+.lockbar.open{background:var(--greenbg);color:#127a49;border:2px solid #a8e6c6}
+.vprog{height:6px;background:#e3e1f3;border-radius:6px;overflow:hidden;margin:-2px 0 8px}
+.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffb347)}
+.bypass{border:2px dashed var(--red);background:#fff5f6;border-radius:14px;padding:8px 10px;margin:4px 0 10px;font-size:12.5px;color:#a52a3a}
+.bypass b{font-family:var(--fhead)}
+.bypass button{margin-top:5px;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:10px;padding:5px 10px;font-family:var(--fhead);font-weight:700;font-size:12.5px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 6px 0 #9a9ab5;background:#b7b7cf}
+.pill.timer .v{color:var(--navy)} .pill.timer.low .v{color:var(--red)}
+.choices.long{grid-template-columns:1fr;grid-auto-rows:auto;max-height:none}
+.choices.long .choice{font-family:var(--fbody);font-weight:600;font-size:16.5px;text-align:left;align-items:flex-start;padding:12px 14px 12px 28px;min-height:52px;line-height:1.4}
+.choice.mid{font-size:19px}
+.keylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:520px}
+.keylist li{background:#fff;border-radius:14px;padding:9px 12px;box-shadow:0 2px 0 #dcd9f2;font-size:14px;line-height:1.5}
+.keylist li.ok{border-left:6px solid var(--green)} .keylist li.bad{border-left:6px solid var(--red)}
+.keylist .a{display:inline-block;background:var(--greenbg);color:#127a49;border-radius:8px;padding:0 7px;font-weight:700}
+.keylist .m{display:inline-block;background:var(--redbg);color:var(--red);border-radius:8px;padding:0 7px;font-weight:700;text-decoration:line-through}
+.keylist .x{color:var(--muted);font-size:13px;display:block;margin-top:2px}
+.screen{overflow-y:auto}
+.testtag{background:#ffe0e3;color:#a52a3a;border-radius:8px;font-size:11.5px;padding:1px 8px;font-weight:700;margin-left:4px}
+
 /* ---------- Piyamit: login / user chip / save box ---------- */
 .login{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .login .card{background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 8px 24px rgba(27,42,107,.12)}
@@ -197,94 +246,99 @@ footer.draft{position:relative;z-index:1;margin-top:10px;color:rgba(255,255,255,
 .login input:focus{outline:none;border-color:var(--purple)}
 .login .err{color:var(--red);font-weight:600;min-height:22px;margin-top:8px;font-size:15px}
 .login .hint{color:var(--muted);font-size:13.5px;line-height:1.5}
+.login .btn{display:block;width:100%}
 .who{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 12px;margin:0 0 8px;font-size:14px;color:var(--ink);box-shadow:0 3px 10px rgba(27,42,107,.08)}
 .who b{font-family:var(--fhead);color:var(--navy)}
 .who .sp{flex:1}
 .who button{border:0;background:#eef0fb;color:var(--navy);border-radius:10px;padding:6px 10px;font-family:inherit;font-size:13px;cursor:pointer}
 .who .test{background:var(--yellow);color:#3a2d00;border-radius:8px;padding:1px 6px;font-size:12px;font-weight:700}
-.savebox{border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:600;font-size:15.5px;line-height:1.5;text-align:left}
+.savebox{border-radius:16px;padding:10px 12px;margin:8px 0;font-weight:600;font-size:14.5px;line-height:1.5;text-align:left}
 .savebox.wait{background:#eef0fb;color:var(--navy)}
 .savebox.ok{background:var(--greenbg);color:#11734a;border:2px solid var(--green)}
 .savebox.bad{background:var(--redbg);color:#a3192c;border:2px solid var(--red)}
 .savebox button{margin-top:8px;border:0;background:var(--red);color:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:700;cursor:pointer}
 .savebox small{display:block;font-weight:500;opacity:.85}
+.choices.busy{opacity:.6;pointer-events:none}
+.class-note{background:#eef0fb;color:var(--navy);border-radius:14px;padding:8px 12px;font-size:13.5px;margin-bottom:10px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="bg-tiles" aria-hidden="true">
   <span style="left:4%;top:8%;font-size:70px">a</span>
-  <span style="left:86%;top:14%;font-size:80px">an</span>
-  <span style="left:6%;top:78%;font-size:90px">the</span>
-  <span style="left:84%;top:70%;font-size:70px">–</span>
+  <span style="left:86%;top:14%;font-size:60px">if</span>
+  <span style="left:6%;top:78%;font-size:80px">in</span>
+  <span style="left:84%;top:70%;font-size:60px">-ed</span>
 </div>
-
 <main class="phone" id="app">
+
   <!-- ============ LOGIN (Piyamit) ============ -->
   <section class="screen active" id="loginScreen">
     <div class="appbar">
       <div class="logo">12</div>
       <div class="apptitle"><b>12 Common Mistake<br>Grammar</b><small>Piyamit · โรงเรียนปิยมิตรวิทยา</small></div>
-      <div class="ver">v1</div>
-    </div>
-    <div class="topicbar">
-      <div class="topiclabel"><span>หัวข้อ 1 จาก 12</span><span class="sub">Articles (a / an / the / ไม่ใส่)</span></div>
-      <div class="segments" id="segLogin"></div>
+      <div class="ver">v2</div>
     </div>
     <div class="login" id="loginBox">
       <div class="card" id="loginCard">
         <h2>เข้าสู่ระบบ Piyamit</h2>
-        <div class="hint">ใช้บัญชีเดียวกับหน้านักเรียน Piyamit · คะแนนจะถูกบันทึกเข้าระบบเมื่อเล่นจบ</div>
+        <div class="hint">ใช้บัญชีเดียวกับหน้านักเรียน Piyamit · ทำแบบฝึกหัดได้ 12 หัวข้อ · คะแนนบันทึกเข้าระบบอัตโนมัติ</div>
         <label for="u">ชื่อผู้ใช้ = เลขประจำตัวนักเรียน</label><input id="u" autocomplete="username">
         <label for="p">รหัสผ่าน</label><input id="p" type="password" autocomplete="current-password">
         <div class="err" id="loginErr"></div>
-        <button class="btn" id="loginBtn" type="button">เข้าสู่ระบบ</button>
+        <button class="btn show" id="loginBtn" type="button">เข้าสู่ระบบ</button>
       </div>
     </div>
-    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน</div>
   </section>
 
-  <!-- ============ START ============ -->
-  <section class="screen" id="startScreen">
+  <!-- ============ MENU ============ -->
+  <section class="screen" id="menuScreen">
     <div class="appbar">
       <div class="logo">12</div>
       <div class="apptitle"><b>12 Common Mistake<br>Grammar</b><small>สไตล์ Word Quest · โรงเรียนปิยมิตรวิทยา</small></div>
-      <div class="ver">v1</div>
-    </div>
-    <div class="topicbar">
-      <div class="topiclabel"><span>หัวข้อ 1 จาก 12</span><span class="sub">Articles (a / an / the / ไม่ใส่)</span></div>
-      <div class="segments" id="segStart"></div>
+      <div class="ver">v2</div>
     </div>
     <div class="who" id="whoBox"></div>
-    <div class="hero">
-      <div class="big">a/an</div>
-      <h1><span>Articles</span><br>a / an / the / ไม่ใส่</h1>
-      <p class="tagline">ฝึกเลือกคำนำหน้านามให้ถูก · 50 ข้อ</p>
-      <div class="rules">
-        <b>วิธีเล่น</b><br>
-        • อ่านประโยค แล้วแตะคำที่ถูกต้องในช่องว่าง<br>
-        • รู้ผลถูก/ผิดทันที พร้อมคำอธิบายสั้น ๆ<br>
-        • ตำแหน่งตัวเลือกจะสลับใหม่ทุกครั้งที่แสดงข้อ
-      </div>
-      <button class="btn" id="startBtn">เริ่มเล่น ▶</button>
+    <div class="topicbar">
+      <div class="topiclabel"><span>เลือกหัวข้อ (จาก 12 หัวข้อ)</span><span class="sub" id="menuDoneSub">ทำแล้ว 0/12</span></div>
+      <div class="segments" id="segMenu"></div>
     </div>
-    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+    <div class="menu-note">แต่ละหัวข้อ: ดูคลิปที่ครูเปิดในห้อง → ทำแบบฝึกหัด 20 ข้อ (สุ่มจากคลัง 50 ข้อ · 30 นาที) → ทบทวนเฉลย</div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติ · โจทย์แต่งใหม่ทั้งหมด</div>
+  </section>
+
+  <!-- ============ TOPIC ============ -->
+  <section class="screen" id="topicScreen">
+    <button class="back" id="topicBack">← กลับเมนูหัวข้อ</button>
+    <div class="topicbar">
+      <div class="topiclabel"><span id="topicLabel">หัวข้อ 1 จาก 12</span><span class="sub" id="topicSub"></span></div>
+      <div class="segments" id="segTopic"></div>
+    </div>
+    <div class="plan" id="planBox"></div>
+    <details class="points" id="pointsBox" open><summary>สรุปหลักไวยากรณ์ (อ่านก่อนทำได้)</summary><ul id="pointsList"></ul></details>
+    <div class="menu-note" id="topicStat"></div>
+    <div class="nextwrap"><button class="btn show" id="startExBtn">เริ่มแบบฝึกหัด 20 ข้อ ▶</button></div>
+    <div class="err" id="startErr" style="color:var(--red);font-weight:600;text-align:center"></div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติ</div>
   </section>
 
   <!-- ============ QUIZ ============ -->
   <section class="screen" id="quizScreen">
     <div class="appbar">
       <div class="logo">12</div>
-      <div class="apptitle"><b>12 Common Mistake Grammar</b><small>สไตล์ Word Quest · v1</small></div>
-      <div class="ver">หัวข้อ 1</div>
+      <div class="apptitle"><b id="quizTopicName">12 Common Mistake Grammar</b><small id="quizTopicSub"></small></div>
+      <div class="ver" id="quizVer">หัวข้อ 1</div>
     </div>
     <div class="topicbar">
-      <div class="topiclabel"><span>หัวข้อ 1 จาก 12 · Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="topiclabel"><span id="quizLabel">หัวข้อ 1 จาก 12</span><span class="sub" id="quizTag"></span></div>
       <div class="segments" id="segQuiz"></div>
     </div>
     <div class="status">
-      <div class="pill"><span class="k">ข้อ</span><span class="v" id="qCount">1/50</span></div>
+      <div class="pill"><span class="k">ข้อ</span><span class="v" id="qCount">1/20</span></div>
       <div class="pill score"><span class="k">คะแนน</span><span class="v" id="scoreVal">0</span></div>
       <div class="pill streak"><span class="k">ถูกติดกัน 🔥</span><span class="v" id="streakVal">0</span></div>
+      <div class="pill timer" id="timerPill"><span class="k">เวลาเหลือ</span><span class="v" id="timerVal">30:00</span></div>
     </div>
     <div class="qcard">
       <span class="qtag" id="qTag">โจทย์ข้อที่ 1</span>
@@ -293,305 +347,284 @@ footer.draft{position:relative;z-index:1;margin-top:10px;color:rgba(255,255,255,
     <div class="choices" id="choices"></div>
     <div class="feedback" id="feedback"><div class="h" id="fbHead"></div><div class="e" id="fbExpl"></div></div>
     <div class="nextwrap"><button class="btn navy" id="nextBtn">ข้อถัดไป →</button></div>
-    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติ</div>
   </section>
 
   <!-- ============ RESULT ============ -->
   <section class="screen" id="resultScreen">
-    <div class="appbar">
-      <div class="logo">12</div>
-      <div class="apptitle"><b>12 Common Mistake Grammar</b><small>สไตล์ Word Quest · v1</small></div>
-      <div class="ver">จบหัวข้อ</div>
-    </div>
     <div class="topicbar">
-      <div class="topiclabel"><span>หัวข้อ 1 จาก 12 · Articles (a / an / the / ไม่ใส่)</span></div>
+      <div class="topiclabel"><span id="resLabel">หัวข้อ 1 จาก 12</span><span class="sub" id="resSub"></span></div>
       <div class="segments" id="segResult"></div>
     </div>
     <div class="result">
       <div class="trophy" id="trophy">🏆</div>
       <div class="stars" id="stars"></div>
-      <h2 id="resultTitle">จบหัวข้อ 1 แล้ว!</h2>
-      <div class="scorebig"><span id="finalScore">0</span><small>/50</small></div>
+      <h2 id="resultTitle">จบแล้ว!</h2>
+      <div class="scorebig"><span id="finalScore">0</span><small>/20</small></div>
       <div class="stats">
         <div class="stat g"><div class="v" id="statOk">0</div><div class="k">ตอบถูก</div></div>
-        <div class="stat r"><div class="v" id="statBad">0</div><div class="k">ตอบผิด</div></div>
-        <div class="stat"><div class="v" id="statPct">0%</div><div class="k">คิดเป็น</div></div>
+        <div class="stat r"><div class="v" id="statBad">0</div><div class="k">ตอบผิด/ไม่ได้ตอบ</div></div>
+        <div class="stat"><div class="v" id="statTime">0:00</div><div class="k">ใช้เวลา</div></div>
       </div>
-      <div class="savebox wait" id="saveBox" role="status" aria-live="polite">กำลังบันทึกคะแนนลงระบบ Piyamit…</div>
-      <details class="review" id="reviewBox">
-        <summary id="reviewSummary">ทบทวนข้อที่ตอบผิด</summary>
-        <ul id="reviewList"></ul>
-        <div class="empty" id="reviewEmpty" hidden>ไม่มีข้อผิดเลย เก่งมาก! 🎉</div>
-      </details>
+      <div class="savebox wait" id="saveBox" role="status" aria-live="polite">กำลังส่งคำตอบและบันทึกคะแนน…</div>
+      <div class="menu-note" id="resBest"></div>
       <div class="btns">
-        <button class="btn" id="replayBtn">เล่นอีกครั้ง ↻</button>
-        <button class="btn ghost" id="homeBtn">กลับหน้าแรก</button>
+        <button class="btn navy show" id="keyBtn">📖 ดูเฉลยทั้ง 20 ข้อ</button>
+        <button class="btn show" id="replayBtn">ทำใหม่ (สุ่ม 20 ข้อใหม่) ↻</button>
+        <button class="btn ghost show" id="homeBtn">กลับเมนูหัวข้อ</button>
       </div>
     </div>
-    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</div>
+    <div class="draft-in">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติ</div>
+  </section>
+
+  <!-- ============ ANSWER KEY ============ -->
+  <section class="screen" id="keyScreen">
+    <button class="back" id="keyBack">← กลับผลคะแนน</button>
+    <div class="topicbar"><div class="topiclabel"><span id="keyLabel">เฉลย</span><span class="sub" id="keySub"></span></div></div>
+    <ul class="keylist" id="keyList"></ul>
+    <div class="nextwrap" style="margin-top:12px"><button class="btn ghost show" id="keyHome">กลับเมนูหัวข้อ</button></div>
   </section>
 </main>
-
-<footer class="draft">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์จากหนังสือที่มีลิขสิทธิ์</footer>
+<footer class="draft">ฉบับร่าง (เชื่อมระบบ Piyamit) · รอครูออมอนุมัติก่อนเปิดให้นักเรียน · โจทย์แต่งใหม่ทั้งหมด (ไม่คัดลอกจากหนังสือ)</footer>
 
 <script>
 "use strict";
-/* Question data: n = original number, s = sentence with ___, a = answer key,
-   c = choices (capitalised when the blank starts the sentence), e = Thai explanation.
-   key "none" = ไม่ใส่คำนำหน้านาม, "many" = Many (ข้อ 4 ตามตัวเลือกในหนังสือ) */
-const QUESTIONS = [{"n": 1, "s": "I bought ___ umbrella because it was raining.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"umbrella\" ขึ้นต้นด้วยเสียงสระ /ʌ/ จึงใช้ an"}, {"n": 2, "s": "Look at ___ stars! They're so bright tonight.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดชี้ไปที่ดาวที่มองเห็นอยู่ตอนนั้น เป็นดาวที่เจาะจง จึงใช้ the"}, {"n": 3, "s": "She wants to be ___ astronaut when she grows up.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพของคนคนหนึ่ง (คำนามนับได้เอกพจน์) และ \"astronaut\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 4, "s": "___ coffee in this café smells amazing.", "a": "The", "c": ["A", "An", "The", "many"], "e": "\"in this café\" บอกว่าเป็นกาแฟของร้านนี้โดยเฉพาะ จึงใช้ The"}, {"n": 5, "s": "I don't usually eat ___ breakfast on weekends.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อมื้ออาหาร (breakfast, lunch, dinner) ที่พูดโดยทั่วไป ไม่ต้องใส่คำนำหน้านาม"}, {"n": 6, "s": "Olivia adopted ___ cat that only eats salmon.", "a": "a", "c": ["a", "an", "the", "none"], "e": "กล่าวถึงแมวตัวนี้เป็นครั้งแรก และยังไม่เจาะจงว่าตัวไหน จึงใช้ a"}, {"n": 7, "s": "Can you pass me ___ salt, please?", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดและผู้ฟังรู้ตรงกันว่าหมายถึงเกลือบนโต๊ะ จึงใช้ the"}, {"n": 8, "s": "He dreams of becoming ___ architect and designing eco-friendly houses.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"architect\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 9, "s": "We stayed at ___ beautiful hotel overlooking the sea.", "a": "a", "c": ["a", "an", "the", "none"], "e": "ให้ดูเสียงของคำที่ตามมาติด ๆ คือ \"beautiful\" ซึ่งขึ้นต้นด้วยเสียงพยัญชนะ /b/ จึงใช้ a"}, {"n": 10, "s": "___ technology is changing faster than ever.", "a": "none", "c": ["A", "An", "The", "none"], "e": "technology เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 11, "s": "My sister plays ___ piano really well.", "a": "the", "c": ["a", "an", "the", "none"], "e": "หน้าชื่อเครื่องดนตรี (play the piano / the guitar) ใช้ the"}, {"n": 12, "s": "___ honesty is one of the most important qualities in a leader.", "a": "none", "c": ["A", "An", "The", "none"], "e": "honesty เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 13, "s": "She studied at ___ University of Oxford.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อมหาวิทยาลัยที่อยู่ในรูป \"the University of ...\" ต้องมี the"}, {"n": 14, "s": "This is ___ orange.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"orange\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 15, "s": "This is ___ book I told you about yesterday.", "a": "the", "c": ["a", "an", "the", "none"], "e": "วลี \"I told you about yesterday\" ทำให้รู้ว่าเป็นหนังสือเล่มไหน จึงใช้ the"}, {"n": 16, "s": "I am ___ engineer.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"engineer\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 17, "s": "Can I borrow ___ pen?", "a": "a", "c": ["a", "an", "the", "none"], "e": "ปากกาด้ามไหนก็ได้ ยังไม่เจาะจง จึงใช้ a"}, {"n": 18, "s": "Can I borrow ___ pen on your desk?", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"on your desk\" ทำให้รู้ว่าเป็นปากกาด้ามไหน จึงใช้ the"}, {"n": 19, "s": "Give me ___ apple on the table, please.", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"on the table\" ทำให้รู้ว่าเป็นแอปเปิลลูกไหน จึงใช้ the"}, {"n": 20, "s": "___ dogs are friendly animals.", "a": "none", "c": ["A", "An", "The", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป (สุนัขโดยทั่วไป) ไม่ใส่คำนำหน้านาม"}, {"n": 21, "s": "I like ___ dogs.", "a": "none", "c": ["a", "an", "the", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 22, "s": "___ cars are expensive these days.", "a": "none", "c": ["A", "An", "The", "none"], "e": "คำนามพหูพจน์ที่พูดถึงแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 23, "s": "___ flowers in that vase look beautiful.", "a": "The", "c": ["A", "An", "The", "none"], "e": "\"in that vase\" ทำให้รู้ว่าเป็นดอกไม้ชุดไหน จึงใช้ The"}, {"n": 24, "s": "___ water in this bottle tastes strange.", "a": "The", "c": ["A", "An", "The", "none"], "e": "\"in this bottle\" ทำให้รู้ว่าเป็นน้ำขวดไหน จึงใช้ The"}, {"n": 25, "s": "She drinks ___ coffee every morning before work.", "a": "none", "c": ["a", "an", "the", "none"], "e": "coffee เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 26, "s": "I live in ___ Thailand.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศทั่วไป เช่น Thailand, Japan ไม่ใส่คำนำหน้านาม"}, {"n": 27, "s": "She lives in ___ United States.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศที่มีคำว่า States (the United States) ต้องมี the"}, {"n": 28, "s": "Buckingham Palace is in ___ London.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อเมือง เช่น London, Bangkok ไม่ใส่คำนำหน้านาม"}, {"n": 29, "s": "___ Philippines is famous for its beautiful beaches.", "a": "The", "c": ["A", "An", "The", "none"], "e": "ชื่อประเทศที่เป็นหมู่เกาะหรือรูปพหูพจน์ (the Philippines) ต้องมี The"}, {"n": 30, "s": "I can't start my day without ___ cup of coffee.", "a": "a", "c": ["a", "an", "the", "none"], "e": "หมายถึงกาแฟหนึ่งถ้วย (a cup of coffee) ยังไม่เจาะจง จึงใช้ a"}, {"n": 31, "s": "I've always wanted to visit ___ Thailand because of its street food.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 32, "s": "She moved to ___ United Kingdom to study design.", "a": "the", "c": ["a", "an", "the", "none"], "e": "ชื่อประเทศที่มีคำว่า Kingdom (the United Kingdom) ต้องมี the"}, {"n": 33, "s": "Let's have ___ lunch at that new Japanese place near the station.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อมื้ออาหารที่พูดโดยทั่วไป ไม่ต้องใส่คำนำหน้านาม"}, {"n": 34, "s": "My mum is learning ___ Korean because she's obsessed with K-dramas.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อภาษา เช่น Korean, English ไม่ใส่คำนำหน้านาม"}, {"n": 35, "s": "___ English language has so many confusing words.", "a": "The", "c": ["A", "An", "The", "none"], "e": "เมื่อมีคำว่า language ตามหลังชื่อภาษา (the English language) ต้องมี The"}, {"n": 36, "s": "___ patience is a skill most people forget to practise.", "a": "none", "c": ["A", "An", "The", "none"], "e": "patience เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 37, "s": "He plays ___ badminton every Sunday to unwind after a hectic week.", "a": "none", "c": ["a", "an", "the", "none"], "e": "ชื่อกีฬา เช่น badminton, football ไม่ใส่คำนำหน้านาม"}, {"n": 38, "s": "They say ___ honesty is the foundation of any strong relationship.", "a": "none", "c": ["a", "an", "the", "none"], "e": "honesty เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 39, "s": "___ curiosity often leads to incredible discoveries.", "a": "none", "c": ["A", "An", "The", "none"], "e": "curiosity เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 40, "s": "My grandpa says ___ time is the most precious gift you can give someone.", "a": "none", "c": ["a", "an", "the", "none"], "e": "time ในความหมายนามธรรม (เวลา) ที่พูดแบบทั่วไป ไม่ใส่คำนำหน้านาม"}, {"n": 41, "s": "I had ___ weird dream about a talking pineapple last night.", "a": "a", "c": ["a", "an", "the", "none"], "e": "ความฝันครั้งหนึ่งที่ยังไม่เจาะจง จึงใช้ a"}, {"n": 42, "s": "She bought ___ antique mirror from a flea market in Paris.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"antique\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 43, "s": "My friend adopted ___ puppy that thinks it's a cat.", "a": "a", "c": ["a", "an", "the", "none"], "e": "กล่าวถึงลูกสุนัขตัวนี้เป็นครั้งแรก และยังไม่เจาะจง จึงใช้ a"}, {"n": 44, "s": "He wants to be ___ astronaut, but he's terrified of flying.", "a": "an", "c": ["a", "an", "the", "none"], "e": "บอกอาชีพ และ \"astronaut\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 45, "s": "Can you close ___ window? It's freezing in here!", "a": "the", "c": ["a", "an", "the", "none"], "e": "ผู้พูดและผู้ฟังรู้ตรงกันว่าหมายถึงหน้าต่างบานไหน จึงใช้ the"}, {"n": 46, "s": "I finally watched ___ movie you recommended. It was amazing!", "a": "the", "c": ["a", "an", "the", "none"], "e": "\"you recommended\" ทำให้รู้ว่าเป็นหนังเรื่องไหน จึงใช้ the"}, {"n": 47, "s": "She gave me ___ honest answer when I asked what she really thought of my cooking.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"honest\" ตัว h ไม่ออกเสียง คำนี้จึงขึ้นต้นด้วยเสียงสระ ใช้ an"}, {"n": 48, "s": "The president made ___ unexpected announcement this morning.", "a": "an", "c": ["a", "an", "the", "none"], "e": "\"unexpected\" ขึ้นต้นด้วยเสียงสระ จึงใช้ an"}, {"n": 49, "s": "She usually listens to ___ music while she's cooking.", "a": "none", "c": ["a", "an", "the", "none"], "e": "music เป็นคำนามนับไม่ได้ที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}, {"n": 50, "s": "Can money really buy ___ happiness?", "a": "none", "c": ["a", "an", "the", "none"], "e": "happiness เป็นคำนามนามธรรมที่พูดแบบทั่วไป จึงไม่ใส่คำนำหน้านาม"}];
-const TOTAL_TOPICS = 12;
-const CURRENT_TOPIC = 1;
-
-const LABELS = { none: { main: "–", sub: "(ไม่ใส่)" }, many: { main: "Many", sub: "" } };
-const ANSWER_TEXT = k => k === "none" ? "– (ไม่ใส่)" : k;
-
+/* ===================== 12 Common Mistake Grammar · Piyamit (ฉบับร่าง) =====================
+   - ล็อกอินด้วยบัญชี Piyamit เดิม (py_login) · token อยู่ใน sessionStorage "py_tok" (ใช้ร่วมกับหน้าอื่นของ Piyamit)
+   - เซิร์ฟเวอร์สุ่ม 20 ข้อจากคลัง 50 ข้อ + สลับตัวเลือก (py_grammar_start) · ไม่ส่งเฉลยมาก่อนตอบ
+   - ตอบทีละข้อ → เซิร์ฟเวอร์ตรวจ + คำอธิบายภาษาไทย (py_grammar_answer) · ส่ง/หมดเวลา → py_grammar_submit คิดคะแนนที่เซิร์ฟเวอร์
+   - ไม่มีคลิปในแอป: ครูเปิดคลิปในห้องเรียนเอง
+   - ใช้ได้เฉพาะบัญชีทดสอบห้อง 99 จนกว่า py_flags.grammar_app = true (ครูออมอนุมัติ) */
+const CONFIG = Object.assign({ TOTAL_TOPICS: 12, CLIP_MINUTES: 25, REVIEW_MINUTES: 5, TIMER_TEST_SEC: 0 }, window.KRUOM_CONFIG_OVERRIDE || {});
 const $ = id => document.getElementById(id);
-const state = { order: [], idx: 0, score: 0, streak: 0, bestStreak: 0, log: [], lastChoiceOrder: {}, play: 0 };
-
-function shuffle(arr){
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-/* shuffle choices; guarantee a different order from the previous display of the same question */
-function shuffleChoices(q){
-  const base = q.c.join("|");
-  let out = shuffle(q.c), guard = 0;
-  const prev = state.lastChoiceOrder[q.n];
-  while (guard++ < 50 && out.join("|") === (prev || "__none__")) out = shuffle(q.c);
-  state.lastChoiceOrder[q.n] = out.join("|");
-  return out;
-}
-
-function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
-  window.scrollTo(0, 0);
-}
-
-function buildSegments(){
-  ["segLogin","segStart","segQuiz","segResult"].forEach(id => {
-    const el = $(id); el.innerHTML = "";
-    for (let i = 1; i <= TOTAL_TOPICS; i++){
-      const s = document.createElement("div");
-      s.className = "seg" + (i === CURRENT_TOPIC ? " current" : "") + (i < CURRENT_TOPIC ? " done" : "");
-      s.title = "หัวข้อ " + i;
-      const fill = document.createElement("i");
-      s.appendChild(fill);
-      el.appendChild(s);
-    }
-  });
-}
-function updateTopicProgress(done, finished){
-  const pct = Math.round(done / QUESTIONS.length * 100);
-  document.querySelectorAll(".seg.current").forEach(s => {
-    if (finished){ s.classList.remove("current"); s.classList.add("done"); }
-    else s.querySelector("i").style.width = pct + "%";
-  });
-}
-function resetSegments(){
-  document.querySelectorAll(".seg").forEach((s, i) => {
-    const topic = (i % TOTAL_TOPICS) + 1;
-    s.classList.toggle("current", topic === CURRENT_TOPIC);
-    s.classList.toggle("done", topic < CURRENT_TOPIC);
-    s.querySelector("i").style.width = "0%";
-  });
-}
-
-function renderSentence(q, filledKey, ok){
-  const parts = q.s.split("___");
-  const el = $("qText"); el.innerHTML = "";
-  el.appendChild(document.createTextNode(parts[0]));
-  const b = document.createElement("span");
-  b.className = "blank"; b.id = "blank";
-  if (filledKey !== undefined){
-    b.textContent = filledKey === "none" ? "–" : filledKey;
-    b.classList.add("filled", ok ? "ok" : "bad");
-  } else {
-    b.textContent = "\u00a0?\u00a0";
-  }
-  el.appendChild(b);
-  el.appendChild(document.createTextNode(parts[1]));
-}
-
-function renderQuestion(){
-  const q = state.order[state.idx];
-  state.qShownAt = Date.now();
-  $("qCount").textContent = (state.idx + 1) + "/" + QUESTIONS.length;
-  $("scoreVal").textContent = state.score;
-  $("streakVal").textContent = state.streak;
-  $("qTag").textContent = "โจทย์ข้อที่ " + q.n;
-  renderSentence(q);
-  updateTopicProgress(state.idx, false);
-
-  const box = $("choices"); box.innerHTML = "";
-  const order = shuffleChoices(q);
-  box.dataset.order = order.join(",");
-  box.dataset.qn = q.n;
-  order.forEach((key, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "choice"; btn.dataset.key = key;
-    const lab = LABELS[key];
-    const main = document.createElement("span"); main.textContent = lab ? lab.main : key;
-    btn.appendChild(main);
-    if (lab && lab.sub){ const sm = document.createElement("small"); sm.textContent = lab.sub; btn.appendChild(sm); }
-    btn.setAttribute("aria-label", lab ? ANSWER_TEXT(key) : key);
-    btn.addEventListener("click", () => answer(key, btn));
-    box.appendChild(btn);
-  });
-  $("feedback").className = "feedback";
-  $("nextBtn").classList.remove("show");
-}
-
-function answer(key, btn){
-  const q = state.order[state.idx];
-  if (btn.disabled) return;
-  const ok = key === q.a;
-  document.querySelectorAll(".choice").forEach(c => {
-    c.disabled = true;
-    if (c.dataset.key === q.a){
-      c.classList.add("correct");
-      const m = document.createElement("span"); m.className = "mark"; m.textContent = "✓"; c.appendChild(m);
-    } else if (c === btn){
-      c.classList.add("wrong");
-      const m = document.createElement("span"); m.className = "mark"; m.textContent = "✗"; c.appendChild(m);
-    } else c.classList.add("dim");
-  });
-  renderSentence(q, key, ok);
-  if (ok){ state.score++; state.streak++; state.bestStreak = Math.max(state.bestStreak, state.streak); }
-  else state.streak = 0;
-  state.log.push({ n: q.n, s: q.s, picked: key, answer: q.a, ok: ok, ms: Date.now() - (state.qShownAt || Date.now()) });
-  $("scoreVal").textContent = state.score;
-  $("streakVal").textContent = state.streak;
-
-  const fb = $("feedback");
-  fb.className = "feedback show " + (ok ? "ok" : "bad");
-  $("fbHead").textContent = ok ? (state.streak >= 3 ? "ถูกต้อง! 🔥 ถูกติดกัน " + state.streak + " ข้อ" : "ถูกต้อง! 🎉")
-                               : "ยังไม่ถูก ✗  คำตอบคือ “" + ANSWER_TEXT(q.a) + "”";
-  $("fbExpl").textContent = "💡 " + q.e;
-
-  const nb = $("nextBtn");
-  nb.textContent = (state.idx === QUESTIONS.length - 1) ? "ดูผลคะแนน 🏁" : "ข้อถัดไป →";
-  nb.classList.add("show");
-  updateTopicProgress(state.idx + 1, false);
-}
-
-function next(){
-  if (state.idx < QUESTIONS.length - 1){ state.idx++; renderQuestion(); }
-  else showResult();
-}
-
-function showResult(){
-  const total = QUESTIONS.length, ok = state.score, bad = total - ok, pct = Math.round(ok / total * 100);
-  $("finalScore").textContent = ok;
-  $("statOk").textContent = ok; $("statBad").textContent = bad; $("statPct").textContent = pct + "%";
-  const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
-  $("stars").innerHTML = [1,2,3].map(i => '<span class="' + (i <= stars ? "" : "off") + '">⭐</span>').join("");
-  $("trophy").textContent = stars === 3 ? "🏆" : stars >= 1 ? "🎯" : "💪";
-  $("resultTitle").textContent = stars === 3 ? "ยอดเยี่ยมมาก! จบหัวข้อ 1" : stars >= 1 ? "ทำได้ดี! จบหัวข้อ 1" : "ลองอีกครั้งนะ! จบหัวข้อ 1";
-  updateTopicProgress(total, true);
-
-  const wrong = state.log.filter(l => !l.ok);
-  const list = $("reviewList"); list.innerHTML = "";
-  $("reviewSummary").textContent = "ทบทวนข้อที่ตอบผิด (" + wrong.length + " ข้อ)";
-  $("reviewEmpty").hidden = wrong.length !== 0;
-  wrong.sort((a,b) => a.n - b.n).forEach(l => {
-    const li = document.createElement("li");
-    const n = document.createElement("span"); n.className = "n"; n.textContent = l.n + ".";
-    li.appendChild(n);
-    const fill = ANSWER_TEXT(l.answer);
-    li.appendChild(document.createTextNode(l.s.replace("___", "[" + fill + "]") + "  "));
-    const mine = document.createElement("span"); mine.className = "mine"; mine.textContent = "ตอบ " + ANSWER_TEXT(l.picked);
-    const ans = document.createElement("span"); ans.className = "ans"; ans.textContent = "เฉลย " + fill;
-    li.appendChild(mine); li.appendChild(document.createTextNode(" ")); li.appendChild(ans);
-    list.appendChild(li);
-  });
-  showScreen("resultScreen");
-  saveResult();
-}
-
-function startGame(shuffleQuestions){
-  state.play++;
-  state.order = shuffleQuestions ? shuffle(QUESTIONS) : QUESTIONS.slice();
-  state.idx = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.log = [];
-  state.startedAt = new Date().toISOString(); state.clientId = newClientId(); state.saved = false;
-  resetSegments();
-  renderQuestion();
-  showScreen("quizScreen");
-}
-
-$("startBtn").addEventListener("click", () => startGame(false));
-$("nextBtn").addEventListener("click", next);
-$("replayBtn").addEventListener("click", () => startGame(true));   // สลับลำดับข้อใหม่เมื่อเล่นอีกครั้ง
-$("homeBtn").addEventListener("click", () => { resetSegments(); showScreen("startScreen"); });
-
-
-/* ===================== Piyamit: login + save ===================== */
 const PYS = { tok: sessionStorage.getItem("py_tok"), me: null };
-const LOGIN_ERR = { BAD_LOGIN: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", NO_STUDENT: "ไม่พบเลขประจำตัวนักเรียนนี้", LOCKED: "ลองผิดหลายครั้ง กรุณารอ 10 นาที",
+const state = { topics: [], topic: null, serve: null, qs: [], idx: 0, score: 0, streak: 0, timerId: null, endAt: 0, startedAt: 0, finishing: false, result: null, busy: false };
+const ERR = { BAD_LOGIN: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", NO_STUDENT: "ไม่พบเลขประจำตัวนักเรียนนี้", LOCKED: "ลองผิดหลายครั้ง กรุณารอ 10 นาที",
   NOT_OPEN: "ระบบยังไม่เปิดให้นักเรียนใช้งาน", NID_FORMAT: "รหัสผ่านไม่ถูกรูปแบบ", NO_NID: "บัญชีนี้ยังไม่พร้อมใช้งาน กรุณาติดต่อครู",
-  NOT_AVAILABLE: "แอปนี้ยังไม่เปิดให้นักเรียนใช้งาน (อยู่ระหว่างครูออมตรวจ) · ตอนนี้ใช้ได้เฉพาะบัญชีทดสอบ" };
+  NOT_AVAILABLE: "แอปนี้ยังไม่เปิดให้นักเรียนใช้งาน (อยู่ระหว่างครูออมตรวจ)", NO_TOPIC: "ไม่พบหัวข้อนี้", NO_SERVE: "ไม่พบชุดข้อสอบรอบนี้",
+  TIME_UP: "หมดเวลาแล้ว", SUBMITTED: "ส่งคำตอบรอบนี้ไปแล้ว", BAD_CHOICE: "ตัวเลือกไม่ถูกต้อง", NOT_IN_SET: "ข้อนี้ไม่อยู่ในชุดรอบนี้", NO_SESSION: "หมดเวลาเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่" };
+const errText = m => ERR[m] || m;
+
+function showScreen(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); window.scrollTo(0, 0); }
+function fmt(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+const shortEn = t => String(t.title || "").split(" (")[0];
+const topicByNo = no => state.topics.find(t => t.no === no);
 function newClientId(){ try { return crypto.randomUUID(); } catch(e){ return "g" + Date.now() + "-" + Math.random().toString(36).slice(2); } }
-function showLogin(msg){
-  sessionStorage.removeItem("py_tok"); PYS.tok = null; PYS.me = null;
-  $("loginErr").textContent = msg || ""; showScreen("loginScreen");
-}
+
+/* ---------- ล็อกอิน ---------- */
+function showLogin(msg){ sessionStorage.removeItem("py_tok"); PYS.tok = null; PYS.me = null; stopTimer(); $("loginErr").textContent = msg || ""; showScreen("loginScreen"); }
 async function doLogin(){
   const btn = $("loginBtn"); btn.disabled = true; $("loginErr").textContent = "";
   try {
-    const r = await rpc("py_login", { p_code: $("u").value, p_password: $("p").value });
-    if (r.error){ $("loginErr").textContent = LOGIN_ERR[r.error] || r.error; return; }
+    const r = await rpc("py_login", { p_code: $("u").value.trim(), p_password: $("p").value });
+    if (r.error){ $("loginErr").textContent = errText(r.error); return; }
     PYS.tok = r.token; sessionStorage.setItem("py_tok", r.token); $("p").value = "";
-    await boot();
+    await loadMenu();
   } catch(e){ $("loginErr").textContent = "เชื่อมต่อระบบไม่ได้: " + e.message; }
   finally { btn.disabled = false; }
 }
-async function boot(){
+async function call(fn, params){            // เรียก RPC ด้วย token · หมด session → กลับหน้าล็อกอิน
+  try { return await rpc(fn, Object.assign({ p_token: PYS.tok }, params || {})); }
+  catch(e){ if (/NO_SESSION/.test(e.message)){ showLogin(errText("NO_SESSION")); throw e; } throw e; }
+}
+async function logout(){ const t = PYS.tok; if (t){ try { await rpc("py_logout", { p_token: t }); } catch(e){} } showLogin("ออกจากระบบแล้ว"); }
+
+/* ---------- เมนู 12 หัวข้อ (ข้อมูลจากเซิร์ฟเวอร์) ---------- */
+async function loadMenu(){
   if (!PYS.tok) return showLogin();
-  let me;
-  try { me = await rpc("py_grammar_me", { p_token: PYS.tok }); }
-  catch(e){ return showLogin(/NO_SESSION/.test(e.message) ? "กรุณาเข้าสู่ระบบอีกครั้ง" : "เชื่อมต่อระบบไม่ได้: " + e.message); }
-  if (me.error){ return showLogin(LOGIN_ERR[me.error] || me.error); }
-  PYS.me = me;
-  const last = (me.history || [])[0];
-  $("whoBox").innerHTML = `<span>👤 <b>${esc(me.name)}</b> ม.${esc(me.grade)}/${esc(me.room)}</span>${me.is_test ? ' <span class="test">TEST</span>' : ""}<span class="sp"></span>`
-    + (last ? `<span>ล่าสุด ${esc(last.score)}/${esc(last.total)}</span>` : "") + `<button type="button" id="logoutBtn">ออก</button>`;
+  let m;
+  try { m = await call("py_grammar_menu"); } catch(e){ if (!/NO_SESSION/.test(e.message)) showLogin("เชื่อมต่อระบบไม่ได้: " + e.message); return; }
+  if (m.error) return showLogin(errText(m.error));
+  PYS.me = m; state.topics = m.topics || [];
+  $("whoBox").innerHTML = `<span>👤 <b>${esc(m.name)}</b> ม.${esc(m.grade)}/${esc(m.room)}</span>${m.is_test ? ' <span class="test">TEST</span>' : ""}<span class="sp"></span><button type="button" id="logoutBtn">ออก</button>`;
   $("logoutBtn").addEventListener("click", logout);
-  showScreen("startScreen");
+  renderMenu(); showScreen("menuScreen");
 }
-async function logout(){
-  const t = PYS.tok; if (t) { try { await rpc("py_logout", { p_token: t }); } catch(e){} }
-  showLogin("ออกจากระบบแล้ว");
-}
-async function saveResult(){
-  const box = $("saveBox");
-  if (state.saved) return;
-  box.className = "savebox wait"; box.textContent = "กำลังบันทึกคะแนนลงระบบ Piyamit…";
-  const answers = state.log.map(l => ({ n: l.n, picked: l.picked, ms: l.ms }));
-  try {
-    if (!PYS.tok) throw new Error("NO_SESSION");
-    const r = await rpc("py_grammar_save", { p_token: PYS.tok, p_topic_no: CURRENT_TOPIC, p_answers: answers, p_started_at: state.startedAt, p_client_id: state.clientId });
-    if (r.error) throw new Error(r.error);
-    state.saved = true;
-    const when = new Date().toLocaleString("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    box.className = "savebox ok";
-    box.innerHTML = `✅ บันทึกคะแนนลงระบบ Piyamit แล้ว · ${esc(r.score)}/${esc(r.total)} คะแนน<small>เลขที่บันทึก #${esc(r.attempt_id)} · ${esc(when)} น. (เวลาไทย)${PYS.me && PYS.me.is_test ? " · บัญชีทดสอบ" : ""}</small>`;
-  } catch(e){
-    const m = String(e.message || e);
-    box.className = "savebox bad";
-    box.innerHTML = (/NO_SESSION/.test(m) ? "❌ ยังไม่ได้บันทึกคะแนน: หมดเวลาเข้าสู่ระบบ" : "❌ ยังไม่ได้บันทึกคะแนน: " + esc(LOGIN_ERR[m] || m))
-      + `<br><button type="button" id="retrySave">ลองบันทึกอีกครั้ง</button>`;
-    $("retrySave").addEventListener("click", saveResult);
+function buildSegments(id, current){
+  const el = $(id); el.innerHTML = "";
+  for (let i = 1; i <= CONFIG.TOTAL_TOPICS; i++){
+    const t = topicByNo(i), s = document.createElement("div");
+    s.className = "seg" + (i === current ? " current" : "") + (t && t.attempts > 0 ? " done" : ""); s.title = "หัวข้อ " + i; s.dataset.topic = i;
+    s.appendChild(document.createElement("i")); el.appendChild(s);
   }
 }
+function renderMenu(){
+  const grid = $("menuGrid"); grid.innerHTML = ""; let done = 0;
+  state.topics.forEach(t => {
+    if (t.attempts > 0) done++;
+    const b = document.createElement("button"); b.type = "button"; b.className = "tcard" + (t.attempts > 0 ? " done" : ""); b.dataset.topic = t.no;
+    b.innerHTML = (t.open ? '<span class="lock" title="มีรอบที่ยังทำไม่จบ">⏳</span>' : "") + '<span class="no">หัวข้อ ' + t.no + '</span><span class="en"></span><span class="th"></span><span class="meta"></span>';
+    b.querySelector(".en").textContent = shortEn(t); b.querySelector(".th").textContent = t.title_th || "";
+    b.querySelector(".meta").textContent = t.attempts > 0 ? ("สูงสุด " + t.best + "/" + t.n_draw + " · ล่าสุด " + t.last + " · ทำ " + t.attempts + " ครั้ง") : (t.open ? "ทำค้างไว้ · ทำต่อได้" : "ยังไม่ได้ทำ");
+    b.addEventListener("click", () => openTopic(t.no)); grid.appendChild(b);
+  });
+  $("menuDoneSub").textContent = "ทำแล้ว " + done + "/" + CONFIG.TOTAL_TOPICS;
+  buildSegments("segMenu", 0);
+}
+
+/* ---------- หน้าหัวข้อ: แผน 1 ชั่วโมง + สรุปหลัก ---------- */
+function openTopic(no){
+  const t = topicByNo(no); if (!t) return; state.topic = t; $("startErr").textContent = "";
+  $("topicLabel").textContent = "หัวข้อ " + no + " จาก " + CONFIG.TOTAL_TOPICS; $("topicSub").textContent = shortEn(t);
+  buildSegments("segTopic", no);
+  const total = CONFIG.CLIP_MINUTES + t.time_limit_min + CONFIG.REVIEW_MINUTES;
+  $("planBox").innerHTML = '<b></b><br>แผนเวลาของหัวข้อนี้ (รวมไม่เกิน ' + (total % 60 === 0 ? (total / 60) + ' ชั่วโมง' : total + ' นาที') + ')'
+    + '<table><tr><td>① ดูคลิปสอนที่ครูเปิดในห้องเรียน</td><td>ไม่เกิน ' + CONFIG.CLIP_MINUTES + ' นาที</td></tr>'
+    + '<tr><td>② ทำแบบฝึกหัด ' + t.n_draw + ' ข้อ (สุ่มจาก ' + t.pool + ' ข้อ · จับเวลา)</td><td>' + t.time_limit_min + ' นาที</td></tr>'
+    + '<tr><td>③ ทบทวนเฉลย + ข้อที่ผิด</td><td>' + CONFIG.REVIEW_MINUTES + ' นาที</td></tr></table>';
+  $("planBox").querySelector("b").textContent = t.title_th || shortEn(t);
+  const ul = $("pointsList"); ul.innerHTML = ""; (t.points || []).forEach(p => { const li = document.createElement("li"); li.textContent = p; ul.appendChild(li); });
+  $("topicStat").textContent = t.attempts > 0 ? ("คะแนนของเรา: สูงสุด " + t.best + "/" + t.n_draw + " · ล่าสุด " + t.last + "/" + t.n_draw + " · ทำแล้ว " + t.attempts + " ครั้ง") : "ยังไม่เคยทำหัวข้อนี้ · หมดเวลา 30 นาทีระบบจะส่งคำตอบให้อัตโนมัติ (ข้อที่ไม่ได้ตอบนับเป็นผิด)";
+  $("startExBtn").textContent = t.open ? "ทำต่อรอบที่ค้างไว้ ▶" : "เริ่มแบบฝึกหัด " + t.n_draw + " ข้อ ▶";
+  showScreen("topicScreen");
+}
+
+/* ---------- แบบฝึกหัด (เซิร์ฟเวอร์สุ่ม 20 จาก 50) ---------- */
+async function startExercise(){
+  const t = state.topic; const btn = $("startExBtn"), rb = $("replayBtn"); btn.disabled = true; rb.disabled = true; $("startErr").textContent = "";
+  try {
+    const r = await call("py_grammar_start", { p_topic_no: t.no });
+    if (r.error){ $("startErr").textContent = errText(r.error); showScreen("topicScreen"); return; }
+    state.serve = r; state.qs = r.questions; state.result = null; state.finishing = false;
+    state.score = 0; state.streak = 0;
+    state.qs.forEach(q => { if (q.done){ if (q.correct){ state.score++; state.streak++; } else state.streak = 0; } });
+    const firstOpen = state.qs.findIndex(q => !q.done); state.idx = firstOpen < 0 ? state.qs.length - 1 : firstOpen;
+    let remain = r.remaining_sec; if (CONFIG.TIMER_TEST_SEC > 0) remain = Math.min(remain, CONFIG.TIMER_TEST_SEC);
+    state.startedAt = Date.now() - (r.time_limit_sec - r.remaining_sec) * 1000; state.endAt = Date.now() + remain * 1000;
+    $("quizTopicName").textContent = shortEn(t); $("quizTopicSub").textContent = t.title_th || ""; $("quizVer").textContent = "หัวข้อ " + t.no;
+    $("quizLabel").textContent = "หัวข้อ " + t.no + " จาก " + CONFIG.TOTAL_TOPICS;
+    $("quizTag").innerHTML = (r.resumed ? '<span class="testtag">ทำต่อจากรอบเดิม</span>' : "") + (PYS.me && PYS.me.is_test ? '<span class="testtag">บัญชีทดสอบ</span>' : "");
+    buildSegments("segQuiz", t.no); startTimer();
+    if (firstOpen < 0) return finish(false);
+    renderQuestion(); showScreen("quizScreen");
+  } catch(e){ if (!/NO_SESSION/.test(e.message)){ $("startErr").textContent = "เชื่อมต่อระบบไม่ได้: " + e.message; showScreen("topicScreen"); } }
+  finally { btn.disabled = false; rb.disabled = false; }
+}
+function startTimer(){ stopTimer(); tick(); state.timerId = setInterval(tick, 500); }
+function stopTimer(){ if (state.timerId){ clearInterval(state.timerId); state.timerId = null; } }
+function tick(){
+  const left = Math.ceil((state.endAt - Date.now()) / 1000);
+  $("timerVal").textContent = fmt(left); $("timerPill").classList.toggle("low", left <= 300);
+  if (left <= 0){ stopTimer(); finish(true); }
+}
+function setQuizProgress(done){ const cur = document.querySelector("#segQuiz .seg.current i"); if (cur) cur.style.width = Math.round(done / state.qs.length * 100) + "%"; }
+function renderBlankSentence(q, filled, ok){
+  const el = $("qText"); el.innerHTML = "";
+  if (q.t === "S"){ el.textContent = q.s; return; }
+  const parts = q.s.split("___");
+  el.appendChild(document.createTextNode(parts[0]));
+  const b = document.createElement("span"); b.className = "blank"; b.id = "blank";
+  if (filled !== undefined){ b.textContent = filled; b.classList.add("filled", ok ? "ok" : "bad"); } else b.textContent = "\u00a0?\u00a0";
+  el.appendChild(b); el.appendChild(document.createTextNode(parts.slice(1).join("___")));
+}
+function renderQuestion(){
+  const q = state.qs[state.idx]; state.qShownAt = Date.now();
+  $("qCount").textContent = (state.idx + 1) + "/" + state.qs.length;
+  $("scoreVal").textContent = state.score; $("streakVal").textContent = state.streak;
+  $("qTag").textContent = "โจทย์ข้อที่ " + (state.idx + 1) + (q.t === "S" ? " · เลือกประโยคที่ถูก" : " · เติมคำ");
+  renderBlankSentence(q); setQuizProgress(state.idx);
+  const box = $("choices"); box.innerHTML = ""; box.className = "choices" + (q.t === "S" ? " long" : ""); box.dataset.qn = q.n;
+  q.c.forEach(txt => {
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "choice" + (q.t !== "S" && txt.length > 9 ? " mid" : ""); btn.dataset.key = txt;
+    const m = document.createElement("span"); m.textContent = txt; btn.appendChild(m);
+    if (txt === "–"){ const sm = document.createElement("small"); sm.textContent = "(ไม่ใส่)"; btn.appendChild(sm); }
+    btn.addEventListener("click", () => answer(txt, btn)); box.appendChild(btn);
+  });
+  $("feedback").className = "feedback"; $("nextBtn").classList.remove("show");
+}
+async function answer(key, btn){
+  const q = state.qs[state.idx]; if (btn.disabled || state.busy || q.done || state.finishing) return;
+  state.busy = true; const box = $("choices"); box.classList.add("busy");
+  let r;
+  try { r = await call("py_grammar_answer", { p_serve_id: state.serve.serve_id, p_n: q.n, p_picked: key, p_ms: Date.now() - state.qShownAt }); }
+  catch(e){ state.busy = false; box.classList.remove("busy"); if (!/NO_SESSION/.test(e.message)){ $("fbHead").textContent = "ส่งคำตอบไม่สำเร็จ ลองกดอีกครั้ง"; $("fbExpl").textContent = e.message; $("feedback").className = "feedback show bad"; } return; }
+  state.busy = false; box.classList.remove("busy");
+  if (r.error){ if (r.error === "TIME_UP" || r.error === "SUBMITTED") return finish(r.error === "TIME_UP"); $("fbHead").textContent = errText(r.error); $("feedback").className = "feedback show bad"; return; }
+  const picked = r.duplicate ? r.picked : key, ok = !!r.correct;
+  Object.assign(q, { done: true, picked: picked, correct: ok, answer: r.answer, e: r.e });
+  document.querySelectorAll("#choices .choice").forEach(c => {
+    c.disabled = true;
+    if (c.dataset.key === r.answer){ c.classList.add("right"); const m = document.createElement("span"); m.className = "mark"; m.textContent = "✓"; c.appendChild(m); }
+    else if (c.dataset.key === picked){ c.classList.add("wrong"); const m = document.createElement("span"); m.className = "mark"; m.textContent = "✗"; c.appendChild(m); }
+    else c.classList.add("dim");
+  });
+  renderBlankSentence(q, picked, ok);
+  if (ok){ state.score++; state.streak++; } else state.streak = 0;
+  $("scoreVal").textContent = state.score; $("streakVal").textContent = state.streak;
+  $("feedback").className = "feedback show " + (ok ? "ok" : "bad");
+  $("fbHead").textContent = ok ? (state.streak >= 3 ? "ถูกต้อง! 🔥 ถูกติดกัน " + state.streak + " ข้อ" : "ถูกต้อง! 🎉") : "ยังไม่ถูก ✗  คำตอบคือ “" + r.answer + "”";
+  $("fbExpl").textContent = "💡 " + (r.e || "");
+  const nb = $("nextBtn"); nb.textContent = (state.idx === state.qs.length - 1) ? "ส่งคำตอบ ดูผลคะแนน 🏁" : "ข้อถัดไป →"; nb.classList.add("show");
+  setQuizProgress(state.idx + 1);
+}
+function next(){
+  const nx = state.qs.findIndex((q, i) => i > state.idx && !q.done);
+  if (nx >= 0){ state.idx = nx; renderQuestion(); } else finish(false);
+}
+
+/* ---------- ส่งคำตอบ / ผลคะแนน / เฉลย (คะแนนจากเซิร์ฟเวอร์) ---------- */
+async function finish(timedOut){
+  if (state.finishing) return; state.finishing = true; stopTimer();
+  const t = state.topic, used = Math.min(t.time_limit_min * 60, Math.round((Date.now() - state.startedAt) / 1000));
+  $("resLabel").textContent = "หัวข้อ " + t.no + " จาก " + CONFIG.TOTAL_TOPICS; $("resSub").textContent = shortEn(t);
+  $("trophy").textContent = timedOut ? "⏰" : "⏳"; $("resultTitle").textContent = (timedOut ? "หมดเวลา! " : "") + "กำลังส่งคำตอบ…";
+  $("finalScore").textContent = "–"; $("statOk").textContent = "–"; $("statBad").textContent = "–"; $("statTime").textContent = fmt(used); $("stars").innerHTML = ""; $("resBest").textContent = "";
+  $("keyBtn").disabled = true; buildSegments("segResult", 0); showScreen("resultScreen");
+  await submitServe(timedOut);
+}
+async function submitServe(timedOut){
+  const box = $("saveBox"), t = state.topic; box.className = "savebox wait"; box.textContent = "กำลังส่งคำตอบและบันทึกคะแนนลงระบบ Piyamit…";
+  try {
+    const r = await call("py_grammar_submit", { p_serve_id: state.serve.serve_id });
+    if (r.error) throw new Error(r.error);
+    state.result = r;
+    const total = r.total, ok = r.score, pct = Math.round(ok / total * 100), stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+    $("finalScore").textContent = ok; $("statOk").textContent = ok; $("statBad").textContent = total - ok;
+    document.querySelector("#resultScreen .scorebig small").textContent = "/" + total;
+    $("stars").innerHTML = [1, 2, 3].map(i => '<span class="' + (i <= stars ? "" : "off") + '">⭐</span>').join("");
+    $("trophy").textContent = timedOut ? "⏰" : stars === 3 ? "🏆" : stars >= 1 ? "🎯" : "💪";
+    $("resultTitle").textContent = (timedOut ? "หมดเวลา! ระบบส่งคำตอบให้แล้ว · " : "") + (stars === 3 ? "ยอดเยี่ยมมาก!" : stars >= 1 ? "ทำได้ดี!" : "ลองอีกครั้งนะ!");
+    const when = new Date().toLocaleString("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    box.className = "savebox ok";
+    box.innerHTML = `✅ บันทึกคะแนนลงระบบ Piyamit แล้ว · ${esc(ok)}/${esc(total)} คะแนน<small>ตอบ ${esc(r.answered)}/${esc(total)} ข้อ · เลขที่บันทึก #${esc(r.attempt_id)} · ${esc(when)} น. (เวลาไทย)${PYS.me && PYS.me.is_test ? " · บัญชีทดสอบ" : ""}</small>`;
+    $("resBest").textContent = "คะแนนสูงสุดของหัวข้อนี้ " + r.best + "/" + total + " · ทำแล้ว " + r.attempts + " ครั้ง";
+    Object.assign(t, { attempts: r.attempts, best: r.best, last: ok, open: false });
+    $("keyBtn").disabled = false; buildSegments("segResult", 0);
+  } catch(e){
+    if (/NO_SESSION/.test(e.message)) return;
+    box.className = "savebox bad"; box.innerHTML = "❌ ยังส่งคำตอบไม่สำเร็จ: " + esc(errText(e.message)) + `<br><button type="button" id="retrySave">ลองส่งอีกครั้ง</button>`;
+    $("retrySave").addEventListener("click", () => submitServe(timedOut));
+  }
+}
+function showKey(){
+  const r = state.result, t = state.topic; if (!r) return;
+  $("keyLabel").textContent = "เฉลยหัวข้อ " + t.no + " · " + shortEn(t); $("keySub").textContent = r.score + "/" + r.total;
+  const ul = $("keyList"); ul.innerHTML = "";
+  r.key.forEach(q => {
+    const li = document.createElement("li"); li.className = q.correct ? "ok" : "bad";
+    const shown = q.t === "S" ? q.answer : q.s.replace("___", "[" + q.answer + "]");
+    li.appendChild(document.createTextNode(q.i + ". " + shown + "  "));
+    if (!q.correct){ const m = document.createElement("span"); m.className = "m"; m.textContent = q.picked || "ไม่ได้ตอบ"; li.appendChild(m); li.appendChild(document.createTextNode(" ")); }
+    const a = document.createElement("span"); a.className = "a"; a.textContent = "เฉลย " + q.answer; li.appendChild(a);
+    const x = document.createElement("span"); x.className = "x"; x.textContent = "💡 " + q.e; li.appendChild(x);
+    ul.appendChild(li);
+  });
+  showScreen("keyScreen");
+}
+async function backToMenu(){ await loadMenu(); }
+
 $("loginBtn").addEventListener("click", doLogin);
 $("p").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+$("topicBack").addEventListener("click", () => { renderMenu(); showScreen("menuScreen"); });
+$("startExBtn").addEventListener("click", startExercise);
+$("nextBtn").addEventListener("click", next);
+$("replayBtn").addEventListener("click", startExercise);
+$("keyBtn").addEventListener("click", showKey);
+$("keyBack").addEventListener("click", () => showScreen("resultScreen"));
+$("homeBtn").addEventListener("click", backToMenu);
+$("keyHome").addEventListener("click", backToMenu);
+if (PYS.tok) loadMenu(); else showLogin();
 
-buildSegments();
-boot();
 </script>
 </body>
 </html>

@@ -35,9 +35,10 @@ function previewCard() {
    <div class="row"><div style="min-width:160px"><label style="margin-top:0">ชั้น</label><select id="pvg">${[1,2,3,4,5,6].map(g => `<option value="${g}">ม.${g}</option>`).join("")}</select></div>
    <button class="btn" style="align-self:flex-end" onclick="preview()">เปิดหน้านักเรียน (ทดลอง)</button>
    <button class="btn ghost" style="align-self:flex-end" onclick="previewReset()">ล้างผลทดลองของชั้นนี้</button><span id="pvmsg" class="muted" style="align-self:flex-end"></span></div>
-   <div class="row" style="margin-top:10px;border-top:1px dashed #F2B705;padding-top:10px"><b style="align-self:center">📝 แอป Grammar (ทดสอบ · ยังไม่เปิดให้นักเรียน)</b>
+   <div class="row" style="margin-top:10px;border-top:1px dashed #F2B705;padding-top:10px"><b style="align-self:center">📝 แอป Grammar 12 หัวข้อ (ทดสอบ · ยังไม่เปิดให้นักเรียน)</b>
    <button class="btn" style="align-self:flex-end" onclick="previewGrammar()">เปิดแอป Grammar (ทดสอบ)</button>
-   <button class="btn ghost" style="align-self:flex-end" onclick="grammarReport()">ดูผล Grammar ของห้องที่เลือกด้านบน</button></div><div id="pvgram"></div></div>`;
+   <button class="btn" style="align-self:flex-end" onclick="grammar12Report()">สรุปคะแนน 12 หัวข้อ ของห้องที่เลือกด้านบน</button>
+   <button class="btn ghost" style="align-self:flex-end" onclick="grammarReport()">รายการทุกครั้งที่ทำ</button></div><div id="pvgram"></div></div>`;
 }
 async function preview() {
   const r = await rpc("py_teacher_preview", { p_token: S.tok, p_grade: +$("pvg").value });
@@ -54,6 +55,16 @@ async function grammarReport() {
   const d = await rpc("py_teacher_grammar_report", { p_token: S.tok, p_grade: g, p_room: rm });
   if (d.error) { $("pvgram").innerHTML = `<div class="muted">ดูไม่ได้: ${esc(d.error)}</div>`; return; }
   $("pvgram").innerHTML = `<h4 style="margin:12px 0 6px">ผลแอป Grammar · ม.${g}/${rm} · ${d.attempts.length} ครั้ง</h4>` + (d.attempts.length ? `<div style="overflow:auto"><table><tr><th>#</th><th>นักเรียน</th><th>หัวข้อ</th><th>คะแนน</th><th>ข้อที่ผิด</th><th>เล่นจบเมื่อ</th></tr>${d.attempts.map(a => `<tr><td>${a.id}</td><td><b>${esc(a.name)}</b><div class="muted">${esc(a.code)}</div></td><td>${a.topic_no}</td><td><b>${a.score}/${a.total}</b></td><td class="muted">${esc((a.wrong_n || []).join(", ") || "—")}</td><td class="muted">${fmt(a.finished_at)}</td></tr>`).join("")}</table></div>` : `<div class="muted">ยังไม่มีผลในห้องนี้</div>`);
+}
+async function grammar12Report() {
+  const [g, rm] = $("room").value.split("|").map(Number);
+  const d = await rpc("py_teacher_grammar12_report", { p_token: S.tok, p_grade: g, p_room: rm });
+  if (d.error) { $("pvgram").innerHTML = `<div class="muted">ดูไม่ได้: ${esc(d.error)}</div>`; return; }
+  const n1 = v => v == null ? "—" : esc(v);
+  const sum = `<h4 style="margin:12px 0 6px">สรุปรายหัวข้อ · ม.${g}/${rm} · นักเรียน ${d.roster_n} คน (คะแนนเต็มรอบละ 20)</h4><div style="overflow:auto"><table id="g12sum"><tr><th>หัวข้อ</th><th>ทำแล้ว (คน)</th><th>จำนวนครั้ง</th><th>เฉลี่ยคะแนนสูงสุด</th><th>เฉลี่ยครั้งล่าสุด</th><th>ทำล่าสุดเมื่อ</th></tr>${d.topics.map(t => `<tr><td><b>${t.no}. ${esc(String(t.title).split(" (")[0])}</b><div class="muted">${esc(t.title_th || "")}</div></td><td>${t.attempted}/${d.roster_n}</td><td>${t.attempts}</td><td><b>${n1(t.avg_best)}</b></td><td>${n1(t.avg_last)}</td><td class="muted">${t.last_at ? fmt(t.last_at) : "—"}</td></tr>`).join("")}</table></div>`;
+  const cell = x => x ? `<td title="ทำ ${x.n} ครั้ง · ล่าสุด ${esc(fmt(x.last_at))}"><b>${x.best}</b>/${x.last}<div class="muted">${x.n} ครั้ง · ${esc(fmt(x.last_at))}</div></td>` : `<td class="muted">—</td>`;
+  const mat = `<h4 style="margin:14px 0 6px">รายคน × รายหัวข้อ <span class="muted">(ตัวหนา = คะแนนสูงสุด / ครั้งล่าสุด · จำนวนครั้ง · ทำล่าสุดเมื่อ)</span></h4><div style="overflow:auto"><table id="g12mat" style="white-space:nowrap;font-size:13px"><tr><th>นักเรียน</th><th>ทำแล้ว</th>${d.topics.map(t => `<th title="${esc(t.title)}">${t.no}</th>`).join("")}</tr>${d.students.map(s => `<tr><td><b>${esc(s.name)}</b><div class="muted">${esc(s.code)}</div></td><td>${s.done_topics}/${d.topics.length}</td>${d.topics.map(t => cell(s.topics[String(t.no)])).join("")}</tr>`).join("")}</table></div>`;
+  $("pvgram").innerHTML = sum + mat;
 }
 async function previewReset() {
   if (!confirm("ล้างผลทดลองของนักเรียนทดสอบชั้นนี้?")) return;
